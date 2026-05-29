@@ -1,0 +1,346 @@
+"""Manual odds ingestion and merge utilities for MLB market backtesting."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+
+RAW_ODDS_DIR = Path("data/raw/odds")
+SAMPLE_TEMPLATE_PATH = RAW_ODDS_DIR / "sample_odds_template.csv"
+MARKET_ODDS_OUTPUT_PATH = Path("data/processed/market_odds.csv")
+PREDICTIONS_INPUT_PATH = Path("outputs/calibrated_predictions.csv")
+PREDICTIONS_WITH_MARKET_OUTPUT_PATH = Path("outputs/predictions_with_market.csv")
+AUDIT_OUTPUT_PATH = Path("outputs/odds_merge_audit.txt")
+
+REQUIRED_ODDS_COLUMNS = [
+    "game_date",
+    "home_team",
+    "away_team",
+    "home_moneyline",
+    "away_moneyline",
+]
+
+OPTIONAL_ODDS_COLUMNS = ["sportsbook", "timestamp", "market_type", "source"]
+
+OUTPUT_ODDS_COLUMNS = [
+    "game_date",
+    "home_team",
+    "away_team",
+    "home_moneyline",
+    "away_moneyline",
+    "raw_home_implied_prob",
+    "raw_away_implied_prob",
+    "market_home_prob",
+    "market_away_prob",
+    "sportsbook",
+    "timestamp",
+    "source",
+]
+
+TEAM_NAME_MAP = {
+    "ARI": "Arizona Diamondbacks",
+    "Arizona": "Arizona Diamondbacks",
+    "ATL": "Atlanta Braves",
+    "Atlanta": "Atlanta Braves",
+    "BAL": "Baltimore Orioles",
+    "Baltimore": "Baltimore Orioles",
+    "BOS": "Boston Red Sox",
+    "Boston": "Boston Red Sox",
+    "Boston Red Sox": "Boston Red Sox",
+    "CHC": "Chicago Cubs",
+    "Chi Cubs": "Chicago Cubs",
+    "Chicago Cubs": "Chicago Cubs",
+    "CIN": "Cincinnati Reds",
+    "Cincinnati": "Cincinnati Reds",
+    "CLE": "Cleveland Guardians",
+    "Cleveland": "Cleveland Guardians",
+    "COL": "Colorado Rockies",
+    "Colorado": "Colorado Rockies",
+    "CWS": "Chicago White Sox",
+    "Chi White Sox": "Chicago White Sox",
+    "Chicago White Sox": "Chicago White Sox",
+    "DET": "Detroit Tigers",
+    "Detroit": "Detroit Tigers",
+    "HOU": "Houston Astros",
+    "Houston": "Houston Astros",
+    "KC Royals": "Kansas City Royals",
+    "KCR": "Kansas City Royals",
+    "Kansas City": "Kansas City Royals",
+    "LAA": "Los Angeles Angels",
+    "LA Angels": "Los Angeles Angels",
+    "LAD": "Los Angeles Dodgers",
+    "LA Dodgers": "Los Angeles Dodgers",
+    "Los Angeles Dodgers": "Los Angeles Dodgers",
+    "MIA": "Miami Marlins",
+    "Miami": "Miami Marlins",
+    "MIL": "Milwaukee Brewers",
+    "Milwaukee": "Milwaukee Brewers",
+    "MIN": "Minnesota Twins",
+    "Minnesota": "Minnesota Twins",
+    "NY Mets": "New York Mets",
+    "NYM": "New York Mets",
+    "NY Yankees": "New York Yankees",
+    "NYY": "New York Yankees",
+    "New York Yankees": "New York Yankees",
+    "OAK": "Oakland Athletics",
+    "Oakland": "Oakland Athletics",
+    "PHI": "Philadelphia Phillies",
+    "Philadelphia": "Philadelphia Phillies",
+    "PIT": "Pittsburgh Pirates",
+    "Pittsburgh": "Pittsburgh Pirates",
+    "SD Padres": "San Diego Padres",
+    "SDP": "San Diego Padres",
+    "San Diego": "San Diego Padres",
+    "SEA": "Seattle Mariners",
+    "Seattle": "Seattle Mariners",
+    "SF Giants": "San Francisco Giants",
+    "SFG": "San Francisco Giants",
+    "San Francisco": "San Francisco Giants",
+    "STL": "St. Louis Cardinals",
+    "St Louis": "St. Louis Cardinals",
+    "TB Rays": "Tampa Bay Rays",
+    "TBR": "Tampa Bay Rays",
+    "Tampa Bay": "Tampa Bay Rays",
+    "TEX": "Texas Rangers",
+    "Texas": "Texas Rangers",
+    "TOR": "Toronto Blue Jays",
+    "Toronto": "Toronto Blue Jays",
+    "WAS": "Washington Nationals",
+    "WSH": "Washington Nationals",
+    "Washington": "Washington Nationals",
+}
+
+
+def normalize_team_name(name: str) -> str:
+    """Normalize common odds-feed team names to MLB Stats API names."""
+    if pd.isna(name):
+        return name
+    cleaned = str(name).strip()
+    return TEAM_NAME_MAP.get(cleaned, cleaned)
+
+
+def american_to_implied_prob(odds: float) -> float:
+    """Convert American moneyline odds to raw implied probability."""
+    if pd.isna(odds):
+        return np.nan
+    odds = float(odds)
+    if odds < 0:
+        return -odds / (-odds + 100)
+    return 100 / (odds + 100)
+
+
+def create_sample_template() -> None:
+    """Create a fake manual odds template that should not be ingested."""
+    RAW_ODDS_DIR.mkdir(parents=True, exist_ok=True)
+    if SAMPLE_TEMPLATE_PATH.exists():
+        return
+
+    sample = pd.DataFrame(
+        [
+            ["2024-04-01", "LA Dodgers", "SF Giants", -160, 140, "example_book", "2024-04-01T12:00:00Z", "template_fake_data"],
+            ["2024-04-02", "NY Yankees", "Boston", -125, 105, "example_book", "2024-04-02T12:00:00Z", "template_fake_data"],
+            ["2024-04-03", "Chi Cubs", "CWS", -110, -110, "example_book", "2024-04-03T12:00:00Z", "template_fake_data"],
+            ["2024-04-04", "Seattle", "TB Rays", 115, -135, "example_book", "2024-04-04T12:00:00Z", "template_fake_data"],
+            ["2024-04-05", "KC Royals", "SD Padres", 130, -150, "example_book", "2024-04-05T12:00:00Z", "template_fake_data"],
+        ],
+        columns=[
+            "game_date",
+            "home_team",
+            "away_team",
+            "home_moneyline",
+            "away_moneyline",
+            "sportsbook",
+            "timestamp",
+            "source",
+        ],
+    )
+    sample.to_csv(SAMPLE_TEMPLATE_PATH, index=False)
+
+
+def find_real_odds_files() -> list[Path]:
+    """Find manual odds CSVs, excluding the fake template."""
+    RAW_ODDS_DIR.mkdir(parents=True, exist_ok=True)
+    return [
+        path
+        for path in sorted(RAW_ODDS_DIR.glob("*.csv"))
+        if path.name != SAMPLE_TEMPLATE_PATH.name
+    ]
+
+
+def load_manual_odds_files() -> tuple[pd.DataFrame, list[Path]]:
+    """Load all real manual odds CSVs from data/raw/odds."""
+    paths = find_real_odds_files()
+    frames = []
+
+    for path in paths:
+        frame = pd.read_csv(path)
+        missing = set(REQUIRED_ODDS_COLUMNS) - set(frame.columns)
+        if missing:
+            raise ValueError(f"{path} is missing required columns: {sorted(missing)}")
+        frame["source_file"] = path.name
+        frames.append(frame)
+
+    if not frames:
+        return pd.DataFrame(columns=REQUIRED_ODDS_COLUMNS + OPTIONAL_ODDS_COLUMNS), paths
+
+    return pd.concat(frames, ignore_index=True), paths
+
+
+def process_odds(raw_odds: pd.DataFrame) -> pd.DataFrame:
+    """Normalize teams, convert odds, remove vig, and save market probabilities."""
+    odds = raw_odds.copy()
+    if odds.empty:
+        return pd.DataFrame(columns=OUTPUT_ODDS_COLUMNS)
+
+    odds["game_date"] = pd.to_datetime(odds["game_date"], errors="coerce").dt.date
+    odds["home_team"] = odds["home_team"].apply(normalize_team_name)
+    odds["away_team"] = odds["away_team"].apply(normalize_team_name)
+    odds["home_moneyline"] = pd.to_numeric(odds["home_moneyline"], errors="coerce")
+    odds["away_moneyline"] = pd.to_numeric(odds["away_moneyline"], errors="coerce")
+    odds = odds.dropna(
+        subset=["game_date", "home_team", "away_team", "home_moneyline", "away_moneyline"]
+    )
+
+    odds["raw_home_implied_prob"] = odds["home_moneyline"].apply(american_to_implied_prob)
+    odds["raw_away_implied_prob"] = odds["away_moneyline"].apply(american_to_implied_prob)
+    total_raw_prob = odds["raw_home_implied_prob"] + odds["raw_away_implied_prob"]
+    odds["market_home_prob"] = odds["raw_home_implied_prob"] / total_raw_prob
+    odds["market_away_prob"] = odds["raw_away_implied_prob"] / total_raw_prob
+
+    for column in ["sportsbook", "timestamp", "source"]:
+        if column not in odds.columns:
+            odds[column] = ""
+
+    odds = odds[OUTPUT_ODDS_COLUMNS].drop_duplicates()
+    return odds.sort_values(["game_date", "home_team", "away_team"]).reset_index(drop=True)
+
+
+def save_market_odds(odds: pd.DataFrame) -> None:
+    """Save processed odds."""
+    MARKET_ODDS_OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    odds.to_csv(MARKET_ODDS_OUTPUT_PATH, index=False)
+
+
+def merge_odds_with_predictions() -> tuple[pd.DataFrame, str]:
+    """Merge processed odds into calibrated predictions and write an audit."""
+    predictions = pd.read_csv(PREDICTIONS_INPUT_PATH, parse_dates=["game_date"])
+    odds = pd.read_csv(MARKET_ODDS_OUTPUT_PATH, parse_dates=["game_date"])
+
+    predictions_merge = predictions.copy()
+    odds_merge = odds.copy()
+    predictions_merge["game_date"] = predictions_merge["game_date"].dt.date
+    if not odds_merge.empty:
+        odds_merge["game_date"] = odds_merge["game_date"].dt.date
+        odds_merge["home_team"] = odds_merge["home_team"].apply(normalize_team_name)
+        odds_merge["away_team"] = odds_merge["away_team"].apply(normalize_team_name)
+
+    merge_keys = ["game_date", "home_team", "away_team"]
+    market_columns = [
+        "game_date",
+        "home_team",
+        "away_team",
+        "market_home_prob",
+        "market_away_prob",
+        "home_moneyline",
+        "away_moneyline",
+        "sportsbook",
+        "timestamp",
+        "source",
+    ]
+    for column in market_columns:
+        if column not in odds_merge.columns:
+            odds_merge[column] = np.nan
+
+    merged = predictions_merge.merge(
+        odds_merge[market_columns],
+        on=merge_keys,
+        how="left",
+        validate="many_to_one",
+    )
+    merged["has_real_market_prob"] = merged["market_home_prob"].notna()
+    merged.to_csv(PREDICTIONS_WITH_MARKET_OUTPUT_PATH, index=False)
+
+    matched_games = int(merged["has_real_market_prob"].sum())
+    prediction_rows = len(predictions)
+    odds_rows = len(odds)
+    match_rate = matched_games / prediction_rows if prediction_rows else 0.0
+
+    prediction_keys = predictions_merge[merge_keys].drop_duplicates()
+    odds_keys = odds_merge[merge_keys].drop_duplicates() if not odds_merge.empty else pd.DataFrame(columns=merge_keys)
+    unmatched_odds = odds_keys.merge(prediction_keys, on=merge_keys, how="left", indicator=True)
+    unmatched_odds = unmatched_odds[unmatched_odds["_merge"] == "left_only"][merge_keys]
+
+    match_rate_by_season = (
+        merged.groupby("season")["has_real_market_prob"].mean().to_string()
+        if "season" in merged.columns
+        else "season column not available"
+    )
+    sample_unmatched_predictions = merged[
+        ~merged["has_real_market_prob"]
+    ][["game_date", "season", "game_pk", "home_team", "away_team"]].head(10)
+    sample_unmatched_odds = unmatched_odds.head(10)
+
+    audit_lines = [
+        "Odds merge audit",
+        "================",
+        "",
+        f"Prediction rows: {prediction_rows}",
+        f"Odds rows: {odds_rows}",
+        f"Matched games: {matched_games}",
+        f"Match rate overall: {match_rate:.4f}",
+        "",
+        "Match rate by season:",
+        match_rate_by_season,
+        "",
+        f"Unmatched odds rows: {len(unmatched_odds)}",
+        "",
+        "Sample unmatched prediction rows:",
+        sample_unmatched_predictions.to_string(index=False),
+        "",
+        "Sample unmatched odds rows:",
+        sample_unmatched_odds.to_string(index=False),
+    ]
+    if match_rate < 0.80:
+        audit_lines.extend(
+            [
+                "",
+                "WARNING: Odds match rate is below 80%. Check dates, team names, and file coverage before using real-market results.",
+            ]
+        )
+
+    audit = "\n".join(audit_lines)
+    AUDIT_OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    AUDIT_OUTPUT_PATH.write_text(audit, encoding="utf-8")
+    return merged, audit
+
+
+def main() -> None:
+    """Run manual odds ingestion, processing, merge, and audit."""
+    create_sample_template()
+    raw_odds, paths = load_manual_odds_files()
+    if not paths:
+        print(
+            "No real odds CSV file found in data/raw/odds. "
+            "Created/kept sample_odds_template.csv and wrote empty market odds."
+        )
+    else:
+        print("Loaded real odds files:")
+        for path in paths:
+            print(f"- {path}")
+
+    market_odds = process_odds(raw_odds)
+    save_market_odds(market_odds)
+    _, audit = merge_odds_with_predictions()
+
+    print(f"Saved processed market odds to {MARKET_ODDS_OUTPUT_PATH}")
+    print(f"Saved predictions with market columns to {PREDICTIONS_WITH_MARKET_OUTPUT_PATH}")
+    print(f"Saved odds merge audit to {AUDIT_OUTPUT_PATH}")
+    print()
+    print(audit)
+
+
+if __name__ == "__main__":
+    main()

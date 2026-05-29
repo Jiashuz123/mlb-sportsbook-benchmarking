@@ -1,0 +1,6 @@
+game_date,home_team,away_team,home_moneyline,away_moneyline,sportsbook,timestamp,source
+2024-04-01,LA Dodgers,SF Giants,-160,140,example_book,2024-04-01T12:00:00Z,template_fake_data
+2024-04-02,NY Yankees,Boston,-125,105,example_book,2024-04-02T12:00:00Z,template_fake_data
+2024-04-03,Chi Cubs,CWS,-110,-110,example_book,2024-04-03T12:00:00Z,template_fake_data
+2024-04-04,Seattle,TB Rays,115,-135,example_book,2024-04-04T12:00:00Z,template_fake_data
+2024-04-05,KC Royals,SD Padres,130,-150,example_book,2024-04-05T12:00:00Z,template_fake_data

@@ -1,0 +1,38 @@
+Odds merge audit
+================
+
+Prediction rows: 13045
+Odds rows: 0
+Matched games: 0
+Match rate overall: 0.0000
+
+Match rate by season:
+season
+2019    0.0
+2020    0.0
+2021    0.0
+2022    0.0
+2023    0.0
+2024    0.0
+
+Unmatched odds rows: 0
+
+Sample unmatched prediction rows:
+ game_date  season  game_pk            home_team            away_team
+2019-03-20    2019   566083    Oakland Athletics     Seattle Mariners
+2019-03-21    2019   566084    Oakland Athletics     Seattle Mariners
+2019-03-28    2019   565220      Cincinnati Reds   Pittsburgh Pirates
+2019-03-28    2019   565702   Kansas City Royals    Chicago White Sox
+2019-03-28    2019   565799  Los Angeles Dodgers Arizona Diamondbacks
+2019-03-28    2019   565895 Washington Nationals        New York Mets
+2019-03-28    2019   566086    Oakland Athletics   Los Angeles Angels
+2019-03-28    2019   566275     San Diego Padres San Francisco Giants
+2019-03-28    2019   566372     Seattle Mariners       Boston Red Sox
+2019-03-28    2019   566664       Tampa Bay Rays       Houston Astros
+
+Sample unmatched odds rows:
+Empty DataFrame
+Columns: [game_date, home_team, away_team]
+Index: []
+
+WARNING: Odds match rate is below 80%. Check dates, team names, and file coverage before using real-market results.

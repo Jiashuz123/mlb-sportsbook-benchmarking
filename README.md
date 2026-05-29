@@ -37,6 +37,34 @@ python src/evaluate.py
 
 Day 1 core modeling is complete. The project has a processed game dataset, Elo predictions, evaluation metrics, and basic calibration outputs.
 
+## Day 3 Results
+
+Day 3 added a simulated market backtesting layer using the Platt-calibrated logistic model probability as the model probability.
+
+- Calibrated model recap on 2024 test: log loss 0.6835, Brier score 0.2453, accuracy 0.5574.
+- Simulated market setup: Elo probability is used as the proxy market probability because real prediction-market prices are not available yet.
+- This is not a real prediction-market backtest. It is a baseline strategy simulation designed so `market_home_prob` can be plugged in later.
+- Best 2024 test result among thresholds with at least 50 trades: threshold 0.10, no fee, 309 trades, ROI 0.3473, total profit 107.31, final bankroll 207.31.
+- Limitation: results may be inflated because the proxy market is Elo and the supervised model also uses Elo-derived features. Real market/odds data is required before drawing trading conclusions.
+
+## Day 4 Results
+
+Day 4 adds infrastructure for real market odds. The previous backtest used Elo as a proxy market probability, which is useful for testing the pipeline but is not a real prediction-market backtest.
+
+- Place manual odds CSV files in `data/raw/odds/`.
+- Each odds CSV should include `game_date`, `home_team`, `away_team`, `home_moneyline`, and `away_moneyline`.
+- `src/odds.py` converts American moneyline odds into no-vig implied probabilities.
+- The merge output `outputs/predictions_with_market.csv` keeps all prediction rows and adds `market_home_prob` where real odds are available.
+- `src/backtest.py` can now run in proxy-only mode, real-odds-only mode, or mixed mode.
+
+```bash
+python src/odds.py
+python src/backtest.py --use-real-market --no-proxy
+python src/backtest.py --use-real-market --allow-proxy
+```
+
+Limitation: until real odds files are added, the project should not claim the model beats the real market.
+
 ## TODO
 
 - Collect historical MLB game data.

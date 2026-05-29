@@ -1,0 +1,23 @@
+Backtest summary
+================
+
+Model probability: calibrated_logistic_prob
+Market/proxy probability: elo_home_prob
+WARNING: Elo probability is being used as a proxy market probability.
+This is a simulated market baseline, not a real prediction-market price.
+
+Safety warnings:
+- Training rows are present (8186) but excluded from primary backtest results.
+- Using elo_home_prob as proxy_market_home_prob for at least some games.
+
+Best validation threshold by ROI with at least 50 trades:
+threshold=0.10, fee_setting=no_fee, n_trades=303, ROI=0.4301, total_profit=130.32, max_drawdown=13.58, final_bankroll=230.32
+
+Corresponding 2024 test performance for the best validation setting:
+threshold=0.10, fee_setting=no_fee, n_trades=309, ROI=0.3473, total_profit=107.31, max_drawdown=12.40, final_bankroll=207.31
+
+Best 2024 test threshold by ROI with at least 50 trades:
+threshold=0.10, fee_setting=no_fee, n_trades=309, ROI=0.3473, total_profit=107.31, max_drawdown=12.40, final_bankroll=207.31
+
+Stability/overfit read: Validation and corresponding test ROI have the same sign, but this is still a simulated market.
+Next recommended step: add real market/odds data and rerun the same backtest using market_home_prob.
