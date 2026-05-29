@@ -1,0 +1,52 @@
+Model comparison summary
+========================
+
+Splits:
+- Train: 2019-2022
+- Validation: 2023
+- Test: 2024
+
+Feature count: 23
+Feature columns:
+home_elo_pre
+away_elo_pre
+elo_diff
+elo_home_prob
+home_rolling_win_pct_5
+away_rolling_win_pct_5
+home_rolling_win_pct_10
+away_rolling_win_pct_10
+home_rolling_run_diff_5
+away_rolling_run_diff_5
+home_rolling_run_diff_10
+away_rolling_run_diff_10
+home_avg_runs_scored_10
+away_avg_runs_scored_10
+home_avg_runs_allowed_10
+away_avg_runs_allowed_10
+home_rest_days
+away_rest_days
+home_games_played_so_far
+away_games_played_so_far
+month
+day_of_week
+is_weekend
+
+Validation metrics:
+           model_name      split  accuracy  log_loss  brier_score  n_games
+  Logistic Regression validation  0.557613  0.682505     0.244723     2430
+    Gradient Boosting validation  0.550206  0.684358     0.245641     2430
+         Elo Baseline validation  0.560494  0.690396     0.248232     2430
+Naive Train Home Rate validation  0.520988  0.692684     0.249768     2430
+        Baseline 0.50 validation  0.520988  0.693147     0.250000     2430
+
+Test metrics:
+           model_name split  accuracy  log_loss  brier_score  n_games
+  Logistic Regression  test  0.554138  0.684322     0.245665     2429
+    Gradient Boosting  test  0.549609  0.686235     0.246574     2429
+         Elo Baseline  test  0.552491  0.691242     0.248764     2429
+Naive Train Home Rate  test  0.521614  0.692596     0.249724     2429
+        Baseline 0.50  test  0.521614  0.693147     0.250000     2429
+
+Best supervised model by validation log loss: Logistic Regression
+Skipped best_model.joblib because joblib is not installed.

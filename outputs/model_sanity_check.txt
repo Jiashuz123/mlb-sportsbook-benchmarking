@@ -1,0 +1,60 @@
+Model sanity check
+==================
+
+Feature leakage audit
+Model feature count: 23
+Forbidden columns present in model features: None
+Future/post-game-looking feature columns: None found
+Prior-game scoring features present and allowed: home_avg_runs_scored_10, away_avg_runs_scored_10, home_avg_runs_allowed_10, away_avg_runs_allowed_10
+Model features:
+home_elo_pre
+away_elo_pre
+elo_diff
+elo_home_prob
+home_rolling_win_pct_5
+away_rolling_win_pct_5
+home_rolling_win_pct_10
+away_rolling_win_pct_10
+home_rolling_run_diff_5
+away_rolling_run_diff_5
+home_rolling_run_diff_10
+away_rolling_run_diff_10
+home_avg_runs_scored_10
+away_avg_runs_scored_10
+home_avg_runs_allowed_10
+away_avg_runs_allowed_10
+home_rest_days
+away_rest_days
+home_games_played_so_far
+away_games_played_so_far
+month
+day_of_week
+is_weekend
+
+Top 15 logistic regression features by absolute coefficient
+                 feature     value  abs_value
+           elo_home_prob  0.238063   0.238063
+ home_rolling_win_pct_10 -0.099115   0.099115
+                elo_diff  0.083552   0.083552
+ home_rolling_run_diff_5  0.078546   0.078546
+            home_elo_pre  0.078355   0.078355
+  home_rolling_win_pct_5 -0.067290   0.067290
+              is_weekend  0.065517   0.065517
+away_avg_runs_allowed_10  0.054057   0.054057
+             day_of_week -0.052450   0.052450
+            away_elo_pre -0.044936   0.044936
+ away_rolling_win_pct_10  0.041015   0.041015
+                   month  0.036917   0.036917
+          home_rest_days  0.034388   0.034388
+  away_rolling_win_pct_5  0.029226   0.029226
+away_rolling_run_diff_10 -0.028479   0.028479
+
+Logistic probability distribution
+Min logistic_prob: 0.257429
+Max logistic_prob: 0.795892
+Average logistic_prob: 0.535050
+Average actual home_win rate: 0.530165
+Predictions below 0.25: 0
+Predictions above 0.75: 29
+
+Summary: No leakage issue found. The model features exclude target, identifiers, same-game scores, and obvious future/post-game columns. The runs scored/allowed columns are rolling prior-game averages. Logistic probabilities range from 0.2574 to 0.7959, average 0.5351 versus an actual home win rate of 0.5302, with 0 predictions below 0.25 and 29 above 0.75. This looks realistic and not too extreme for a pre-game MLB model.
