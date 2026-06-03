@@ -1,61 +1,198 @@
-# MLB Prediction Market Project
+# MLB Prediction Market Modeling Project
 
-Clean project skeleton for predicting pre-game MLB win probabilities and later comparing them to market-implied probabilities.
+## Project Overview
 
-## Project Structure
+This project builds a pre-game MLB win-probability model and connects it to a prediction-market style backtesting framework.
 
-- `data/raw/`: Original source data.
-- `data/processed/`: Cleaned and feature-ready datasets.
-- `notebooks/`: Exploratory checks and baseline modeling notebooks.
-- `src/`: Reusable project code.
-- `outputs/`: Model outputs, charts, reports, and evaluation artifacts.
+The target is `home_win`, meaning whether the home team wins the game. The model output is a calibrated probability for the home team winning before the game starts. The market layer compares that model probability against a market-implied probability and uses the difference as a simulated trading edge.
 
-## Day 1 Results
+The current real-market limitation is important: real historical odds are not included yet. The repository includes an odds integration framework and a synthetic odds merge test, but it does not claim real market performance.
 
-Day 1 created a clean game-level MLB dataset, built a simple Elo baseline, and evaluated it against simple probability baselines.
+## Motivation: Why I Built This
 
-- Dataset size: 13,045 completed regular season games from 2019-2024.
-- Overall home win rate: 0.5302.
-- Elo overall accuracy: 0.5683.
-- Elo overall log loss: 0.6848.
-- Elo overall Brier score: 0.2455.
-- Elo test-period accuracy: 0.5565.
-- Elo test-period log loss: 0.6908.
-- Elo test-period Brier score: 0.2485.
+Prediction markets and sports betting markets rely on probability estimates. A raw win/loss prediction is not enough, because a model that says "home team wins" still needs to say how likely that outcome is. Calibrated probabilities matter because market decisions depend on whether a model thinks an event is 52%, 58%, or 65% likely.
 
-Interpretation: the Elo baseline beats both the simple historical home-rate baseline and the 0.50 baseline overall and on the 2023-2024 test period. Calibration can be improved later.
+The main bottlenecks I wanted to work through were:
 
-## Day 1 Command Sequence
+- Building leakage-safe sports datasets.
+- Converting model predictions into market-style decisions.
+- Evaluating probabilities instead of only accuracy.
+- Integrating real market odds reliably.
+
+This project was inspired by previous NBA modeling experience. I wanted to adapt that workflow to MLB, where the season is long, teams play nearly every day, and pre-game context such as rest, rolling form, and pitching would eventually matter.
+
+## How It Works
+
+### 1. Research / Model Training
+
+The dataset contains completed MLB regular season games from 2019-2024. The target variable is `home_win`.
+
+The first baseline is an Elo model. It initializes teams at 1500 Elo, applies home-field advantage, predicts the home team win probability before each game, and updates ratings only after the game result is known.
+
+The supervised feature set is leakage-safe. It includes:
+
+- Elo features.
+- Rolling win percentage.
+- Rolling run differential.
+- Average runs scored and allowed.
+- Rest days.
+- Games played so far.
+- Calendar features.
+
+The supervised models include logistic regression and a lightweight gradient boosting fallback. The best model so far is logistic regression with Platt-style calibration. Evaluation uses accuracy, log loss, Brier score, calibration tables, and calibration curves.
+
+### 2. Application / Product Architecture
+
+The pipeline is:
+
+```text
+data collection -> cleaning -> Elo baseline -> feature engineering -> supervised model -> calibration -> odds integration -> backtest
+```
+
+Main commands:
 
 ```bash
 python src/collect_data.py --start-season 2019 --end-season 2024
 python src/elo.py
 python src/evaluate.py
+python src/build_features.py
+python src/train_model.py
+python src/calibrate.py
+python src/odds.py
+python src/backtest.py
+python src/backtest.py --use-real-market --no-proxy
 ```
 
-## Current Status
+### 3. Automation / Agent Systems
 
-Day 1 core modeling is complete. The project has a processed game dataset, Elo predictions, evaluation metrics, and basic calibration outputs.
+AI coding assistance was used to accelerate development. It helped with:
 
-## Day 3 Results
+- Generating the project skeleton.
+- Implementing modular scripts.
+- Adding validation checks.
+- Creating documentation.
+- Debugging pipeline issues.
 
-Day 3 added a simulated market backtesting layer using the Platt-calibrated logistic model probability as the model probability.
+The agent did not independently decide the project direction or interpret results by itself. AI assisted with coding and iteration while the project decisions, evaluation design, interpretation, and validation were directed by the developer.
 
-- Calibrated model recap on 2024 test: log loss 0.6835, Brier score 0.2453, accuracy 0.5574.
-- Simulated market setup: Elo probability is used as the proxy market probability because real prediction-market prices are not available yet.
-- This is not a real prediction-market backtest. It is a baseline strategy simulation designed so `market_home_prob` can be plugged in later.
-- Best 2024 test result among thresholds with at least 50 trades: threshold 0.10, no fee, 309 trades, ROI 0.3473, total profit 107.31, final bankroll 207.31.
-- Limitation: results may be inflated because the proxy market is Elo and the supervised model also uses Elo-derived features. Real market/odds data is required before drawing trading conclusions.
+## Results So Far
 
-## Day 4 Results
+Dataset:
 
-Day 4 adds infrastructure for real market odds. The previous backtest used Elo as a proxy market probability, which is useful for testing the pipeline but is not a real prediction-market backtest.
+- 13,045 completed MLB regular season games from 2019-2024.
+- Home win rate: 0.5302.
 
-- Place manual odds CSV files in `data/raw/odds/`.
-- Each odds CSV should include `game_date`, `home_team`, `away_team`, `home_moneyline`, and `away_moneyline`.
-- `src/odds.py` converts American moneyline odds into no-vig implied probabilities.
-- The merge output `outputs/predictions_with_market.csv` keeps all prediction rows and adds `market_home_prob` where real odds are available.
-- `src/backtest.py` can now run in proxy-only mode, real-odds-only mode, or mixed mode.
+Elo baseline:
+
+- Overall accuracy: 0.5683.
+- Overall log loss: 0.6848.
+- Overall Brier score: 0.2455.
+- 2024 test log loss: 0.6912.
+
+Supervised model:
+
+- Logistic regression validation log loss: 0.6825.
+- Logistic regression 2024 test log loss: 0.6843.
+
+Calibration:
+
+- Platt calibrated 2024 test log loss: 0.6835.
+- Platt calibrated 2024 test Brier score: 0.2453.
+
+Backtest:
+
+- A proxy-market backtest was built.
+- Elo was used as a proxy market probability.
+- A 30-row synthetic odds merge test confirms the real-market backtest plumbing works.
+- Proxy and synthetic results are not real market performance.
+
+## Potential Use Cases and Impact
+
+This project can be useful as:
+
+- A sports analytics education tool.
+- A probability calibration learning project.
+- A responsible market simulation framework.
+- A way to compare model probabilities against market prices.
+- A guide for understanding uncertainty instead of only predicting winners.
+
+The likely users are analysts, students, fantasy or sports researchers, and prediction-market researchers.
+
+The societal value is educational and practical: it improves probability literacy, demonstrates transparent model evaluation, and helps prevent blindly trusting uncalibrated models. It should be treated as a responsible decision-support and learning tool, not a guaranteed betting system.
+
+## Limitations
+
+- Real historical odds have not been merged yet.
+- Synthetic odds are only for testing the merge and backtest pipeline.
+- Proxy-market results can be inflated because Elo is not a real market and the supervised model uses Elo-derived features.
+- The model currently does not include starting pitchers, injuries, weather, line movement, or park factors.
+- There is no live deployment yet.
+- There is no reinforcement learning layer yet.
+
+## Future Work: What I Would Add
+
+1. Real sportsbook or prediction-market odds.
+2. Starting pitcher features.
+3. Bullpen fatigue.
+4. Park and weather features.
+5. Market line movement.
+6. A real deployment dashboard.
+7. A contextual bandit or reinforcement learning layer for position sizing.
+8. A live daily prediction pipeline.
+
+## Repository Structure
+
+```text
+data/raw/                     Raw source data and manual odds CSVs
+data/raw/odds/                Manual odds input folder
+data/processed/               Processed modeling datasets
+docs/                         Course deliverable documentation
+notebooks/                    Exploratory notebooks
+outputs/                      Predictions, metrics, plots, audits, and backtest outputs
+src/collect_data.py           MLB game data collection
+src/clean_data.py             Placeholder cleaning module
+src/elo.py                    Elo baseline model
+src/evaluate.py               Elo evaluation and plots
+src/build_features.py         Leakage-safe feature engineering
+src/train_model.py            Supervised model training
+src/calibrate.py              Probability calibration
+src/odds.py                   Manual odds ingestion and merge audit
+src/backtest.py               Proxy and real-market backtesting
+requirements.txt              Python dependencies
+```
+
+## Setup
+
+Create and activate a virtual environment:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Windows activation:
+
+```bash
+.venv\Scripts\activate
+```
+
+## Usage
+
+Run the full pipeline in order:
+
+```bash
+python src/collect_data.py --start-season 2019 --end-season 2024
+python src/elo.py
+python src/evaluate.py
+python src/build_features.py
+python src/train_model.py
+python src/calibrate.py
+python src/odds.py
+python src/backtest.py
+```
+
+To run the real-market path after adding real odds CSVs to `data/raw/odds/`:
 
 ```bash
 python src/odds.py
@@ -63,18 +200,32 @@ python src/backtest.py --use-real-market --no-proxy
 python src/backtest.py --use-real-market --allow-proxy
 ```
 
-Limitation: until real odds files are added, the project should not claim the model beats the real market.
-
 ## Testing the Odds Merge
 
 `data/raw/odds/test_realistic_odds_small.csv` is a synthetic 30-game odds file used only to verify that odds ingestion, no-vig probability conversion, prediction merging, and real-market backtest plumbing work end to end.
 
-Rows with `source` values containing `synthetic`, `template`, or `fake` are flagged in the backtest summary. Synthetic odds should never be interpreted as model performance or real trading performance.
+Rows with `source`, `sportsbook`, or filename values containing `synthetic`, `template`, or `fake` are flagged in the odds audit and backtest summary. Synthetic odds should never be interpreted as model performance or real trading performance.
 
-## TODO
+Real odds should be placed in `data/raw/odds/`, then processed with:
 
-- Collect historical MLB game data.
-- Clean and validate raw datasets.
-- Build an Elo baseline model.
-- Evaluate pre-game win probability predictions.
-- Compare model probabilities with market-implied probabilities.
+```bash
+python src/odds.py
+python src/backtest.py --use-real-market --no-proxy
+```
+
+## AI Usage Disclosure
+
+AI assistance was used for code scaffolding, debugging, documentation drafting, and generating validation checks. Human decisions guided the project scope, evaluation design, interpretation, and final conclusions.
+
+Synthetic data was clearly labeled and was not used to make real market claims.
+
+## Citations / Acknowledgements
+
+- MLB Stats API schedule endpoint used by `src/collect_data.py`: https://statsapi.mlb.com/api/v1/schedule
+- MLB Stats API schedule endpoint reference: https://pymlb-statsapi.readthedocs.io/en/latest/schemas/schedule.html
+- Python: https://www.python.org/
+- pandas: https://pandas.pydata.org/
+- NumPy: https://numpy.org/
+- Matplotlib: https://matplotlib.org/
+- scikit-learn: https://scikit-learn.org/
+- OpenAI Codex / ChatGPT as AI coding assistant: https://openai.com/
