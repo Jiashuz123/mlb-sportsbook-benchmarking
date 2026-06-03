@@ -227,6 +227,16 @@ The next goal is to add real opening and closing moneylines, convert them into n
 
 Proxy and synthetic results are not market-beating claims. Elo proxy backtests and synthetic odds tests only verify modeling and backtest infrastructure.
 
+## Data Needed To Compete Against Sportsbooks
+
+The current model is not enough to claim sportsbook-beating performance. Real odds are the primary missing benchmark. Until real opening and closing moneylines are merged, the project can evaluate modeling quality but cannot evaluate true market edge.
+
+Pitcher and bullpen feature columns now exist structurally in `data/processed/features_enhanced.csv`, but they currently use neutral placeholder values unless real pitcher and bullpen logs are added. These placeholder columns should not be used to claim improved predictive performance.
+
+The next technical goal is market-residual modeling after real odds are merged. That means using sportsbook implied probability as the baseline and testing whether baseball context features can explain residual edges beyond the market.
+
+See `docs/data_sources_needed.md` for the prioritized data roadmap.
+
 ## AI Usage Disclosure
 
 AI assistance was used for code scaffolding, debugging, documentation drafting, and generating validation checks. Human decisions guided the project scope, evaluation design, interpretation, and final conclusions.

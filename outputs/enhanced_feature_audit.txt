@@ -1,14 +1,16 @@
 Enhanced feature audit
 ======================
 
-features_enhanced shape: (13045, 69)
+features_enhanced shape: (13045, 65)
 games.csv rows: 13045
 Row count matches games.csv: True
 Missing values after filling: 0
 Duplicate game_pk count: 0
 Same-game score columns present: None
-Pitcher logs available: True
-Bullpen logs available: False
+Pitcher feature source: placeholder
+Bullpen feature source: placeholder
+features_enhanced.csv safe for modeling: True
+Performance claims allowed from enhanced features: False
 
-Leakage note: rolling pitcher and bullpen features are read before updating histories with the current game.
-If real pitcher/bullpen logs are absent, neutral placeholder values are used and should not be expected to improve the model.
+Leakage note: pitcher and bullpen histories are read before updating with the current game.
+Enhanced feature table is structurally valid but should not be used to claim improved predictive performance.

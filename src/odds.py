@@ -31,10 +31,22 @@ OUTPUT_ODDS_COLUMNS = [
     "away_team",
     "home_moneyline",
     "away_moneyline",
+    "opening_home_moneyline",
+    "opening_away_moneyline",
+    "closing_home_moneyline",
+    "closing_away_moneyline",
     "raw_home_implied_prob",
     "raw_away_implied_prob",
+    "raw_open_home_implied_prob",
+    "raw_open_away_implied_prob",
+    "raw_close_home_implied_prob",
+    "raw_close_away_implied_prob",
     "market_home_prob",
     "market_away_prob",
+    "open_market_home_prob",
+    "open_market_away_prob",
+    "close_market_home_prob",
+    "close_market_away_prob",
     "sportsbook",
     "timestamp",
     "source",
@@ -135,6 +147,14 @@ def american_to_implied_prob(odds: float) -> float:
     return 100 / (odds + 100)
 
 
+def no_vig_probabilities(home_odds: pd.Series, away_odds: pd.Series) -> tuple[pd.Series, pd.Series, pd.Series, pd.Series]:
+    """Convert paired American odds to raw and no-vig probabilities."""
+    raw_home = home_odds.apply(american_to_implied_prob)
+    raw_away = away_odds.apply(american_to_implied_prob)
+    total = raw_home + raw_away
+    return raw_home, raw_away, raw_home / total, raw_away / total
+
+
 def contains_synthetic_marker(value: object) -> bool:
     """Return True when a value is labeled as synthetic, fake, or template."""
     if pd.isna(value):
@@ -211,15 +231,51 @@ def process_odds(raw_odds: pd.DataFrame) -> pd.DataFrame:
     odds["away_team"] = odds["away_team"].apply(normalize_team_name)
     odds["home_moneyline"] = pd.to_numeric(odds["home_moneyline"], errors="coerce")
     odds["away_moneyline"] = pd.to_numeric(odds["away_moneyline"], errors="coerce")
+    for column in [
+        "opening_home_moneyline",
+        "opening_away_moneyline",
+        "closing_home_moneyline",
+        "closing_away_moneyline",
+    ]:
+        if column not in odds.columns:
+            odds[column] = np.nan
+        odds[column] = pd.to_numeric(odds[column], errors="coerce")
     odds = odds.dropna(
         subset=["game_date", "home_team", "away_team", "home_moneyline", "away_moneyline"]
     )
 
-    odds["raw_home_implied_prob"] = odds["home_moneyline"].apply(american_to_implied_prob)
-    odds["raw_away_implied_prob"] = odds["away_moneyline"].apply(american_to_implied_prob)
-    total_raw_prob = odds["raw_home_implied_prob"] + odds["raw_away_implied_prob"]
-    odds["market_home_prob"] = odds["raw_home_implied_prob"] / total_raw_prob
-    odds["market_away_prob"] = odds["raw_away_implied_prob"] / total_raw_prob
+    (
+        odds["raw_home_implied_prob"],
+        odds["raw_away_implied_prob"],
+        odds["market_home_prob"],
+        odds["market_away_prob"],
+    ) = no_vig_probabilities(odds["home_moneyline"], odds["away_moneyline"])
+
+    open_home_odds = odds["opening_home_moneyline"].fillna(odds["home_moneyline"])
+    open_away_odds = odds["opening_away_moneyline"].fillna(odds["away_moneyline"])
+    (
+        odds["raw_open_home_implied_prob"],
+        odds["raw_open_away_implied_prob"],
+        odds["open_market_home_prob"],
+        odds["open_market_away_prob"],
+    ) = no_vig_probabilities(open_home_odds, open_away_odds)
+
+    has_closing = odds["closing_home_moneyline"].notna() & odds["closing_away_moneyline"].notna()
+    (
+        odds["raw_close_home_implied_prob"],
+        odds["raw_close_away_implied_prob"],
+        odds["close_market_home_prob"],
+        odds["close_market_away_prob"],
+    ) = no_vig_probabilities(
+        odds["closing_home_moneyline"],
+        odds["closing_away_moneyline"],
+    )
+    odds.loc[~has_closing, [
+        "raw_close_home_implied_prob",
+        "raw_close_away_implied_prob",
+        "close_market_home_prob",
+        "close_market_away_prob",
+    ]] = np.nan
 
     for column in ["sportsbook", "timestamp", "source"]:
         if column not in odds.columns:
@@ -263,8 +319,16 @@ def merge_odds_with_predictions() -> tuple[pd.DataFrame, str]:
         "away_team",
         "market_home_prob",
         "market_away_prob",
+        "open_market_home_prob",
+        "open_market_away_prob",
+        "close_market_home_prob",
+        "close_market_away_prob",
         "home_moneyline",
         "away_moneyline",
+        "opening_home_moneyline",
+        "opening_away_moneyline",
+        "closing_home_moneyline",
+        "closing_away_moneyline",
         "sportsbook",
         "timestamp",
         "source",
