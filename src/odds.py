@@ -10,20 +10,51 @@ import pandas as pd
 
 RAW_ODDS_DIR = Path("data/raw/odds")
 SAMPLE_TEMPLATE_PATH = RAW_ODDS_DIR / "sample_odds_template.csv"
+REAL_ODDS_EXAMPLE_PATH = RAW_ODDS_DIR / "real_odds_example_format.csv"
 MARKET_ODDS_OUTPUT_PATH = Path("data/processed/market_odds.csv")
 PREDICTIONS_INPUT_PATH = Path("outputs/calibrated_predictions.csv")
 PREDICTIONS_WITH_MARKET_OUTPUT_PATH = Path("outputs/predictions_with_market.csv")
 AUDIT_OUTPUT_PATH = Path("outputs/odds_merge_audit.txt")
 
-REQUIRED_ODDS_COLUMNS = [
+REQUIRED_ID_COLUMNS = [
     "game_date",
     "home_team",
     "away_team",
-    "home_moneyline",
-    "away_moneyline",
 ]
 
 OPTIONAL_ODDS_COLUMNS = ["sportsbook", "timestamp", "market_type", "source"]
+
+COLUMN_ALIASES = {
+    "game_date": ["game_date", "date"],
+    "home_team": ["home_team", "home"],
+    "away_team": ["away_team", "away"],
+    "home_moneyline": ["home_moneyline", "home_ml"],
+    "away_moneyline": ["away_moneyline", "away_ml"],
+    "opening_home_moneyline": [
+        "opening_home_moneyline",
+        "opening_home_ml",
+        "open_home_moneyline",
+        "open_home_ml",
+    ],
+    "opening_away_moneyline": [
+        "opening_away_moneyline",
+        "opening_away_ml",
+        "open_away_moneyline",
+        "open_away_ml",
+    ],
+    "closing_home_moneyline": [
+        "closing_home_moneyline",
+        "closing_home_ml",
+        "close_home_moneyline",
+        "close_home_ml",
+    ],
+    "closing_away_moneyline": [
+        "closing_away_moneyline",
+        "closing_away_ml",
+        "close_away_moneyline",
+        "close_away_ml",
+    ],
+}
 
 OUTPUT_ODDS_COLUMNS = [
     "game_date",
@@ -53,7 +84,8 @@ OUTPUT_ODDS_COLUMNS = [
     "is_synthetic_odds",
 ]
 
-SYNTHETIC_SOURCE_MARKERS = ["synthetic", "fake", "template"]
+SYNTHETIC_SOURCE_MARKERS = ["synthetic", "fake", "template", "test"]
+IGNORED_ODDS_FILENAMES = {SAMPLE_TEMPLATE_PATH.name, REAL_ODDS_EXAMPLE_PATH.name}
 
 TEAM_NAME_MAP = {
     "ARI": "Arizona Diamondbacks",
@@ -156,11 +188,45 @@ def no_vig_probabilities(home_odds: pd.Series, away_odds: pd.Series) -> tuple[pd
 
 
 def contains_synthetic_marker(value: object) -> bool:
-    """Return True when a value is labeled as synthetic, fake, or template."""
+    """Return True when a value is labeled as synthetic/test data."""
     if pd.isna(value):
         return False
     value = str(value).lower()
     return any(marker in value for marker in SYNTHETIC_SOURCE_MARKERS)
+
+
+def standardize_odds_columns(frame: pd.DataFrame) -> pd.DataFrame:
+    """Copy common odds-feed aliases into the project's standard column names."""
+    standardized = frame.copy()
+    standardized.columns = [str(column).strip() for column in standardized.columns]
+    lower_to_original = {column.lower(): column for column in standardized.columns}
+
+    for standard_name, aliases in COLUMN_ALIASES.items():
+        if standard_name in standardized.columns:
+            continue
+        for alias in aliases:
+            original = lower_to_original.get(alias.lower())
+            if original is not None:
+                standardized[standard_name] = standardized[original]
+                break
+
+    return standardized
+
+
+def validate_odds_schema(frame: pd.DataFrame, path: Path) -> None:
+    """Validate that an odds file has IDs and at least one usable moneyline pair."""
+    missing_ids = set(REQUIRED_ID_COLUMNS) - set(frame.columns)
+    has_generic_moneyline = {"home_moneyline", "away_moneyline"}.issubset(frame.columns)
+    has_opening_moneyline = {
+        "opening_home_moneyline",
+        "opening_away_moneyline",
+    }.issubset(frame.columns)
+
+    if missing_ids or not (has_generic_moneyline or has_opening_moneyline):
+        missing = sorted(missing_ids)
+        if not has_generic_moneyline and not has_opening_moneyline:
+            missing.extend(["home/away moneyline pair or opening home/away moneyline pair"])
+        raise ValueError(f"{path} is missing required odds columns: {missing}")
 
 
 def create_sample_template() -> None:
@@ -192,12 +258,12 @@ def create_sample_template() -> None:
 
 
 def find_real_odds_files() -> list[Path]:
-    """Find manual odds CSVs, excluding the fake template."""
+    """Find manual odds CSVs, excluding fake templates and example-format files."""
     RAW_ODDS_DIR.mkdir(parents=True, exist_ok=True)
     return [
         path
         for path in sorted(RAW_ODDS_DIR.glob("*.csv"))
-        if path.name != SAMPLE_TEMPLATE_PATH.name
+        if path.name not in IGNORED_ODDS_FILENAMES
     ]
 
 
@@ -207,15 +273,13 @@ def load_manual_odds_files() -> tuple[pd.DataFrame, list[Path]]:
     frames = []
 
     for path in paths:
-        frame = pd.read_csv(path)
-        missing = set(REQUIRED_ODDS_COLUMNS) - set(frame.columns)
-        if missing:
-            raise ValueError(f"{path} is missing required columns: {sorted(missing)}")
+        frame = standardize_odds_columns(pd.read_csv(path))
+        validate_odds_schema(frame, path)
         frame["source_file"] = path.name
         frames.append(frame)
 
     if not frames:
-        return pd.DataFrame(columns=REQUIRED_ODDS_COLUMNS + OPTIONAL_ODDS_COLUMNS), paths
+        return pd.DataFrame(columns=REQUIRED_ID_COLUMNS + OPTIONAL_ODDS_COLUMNS), paths
 
     return pd.concat(frames, ignore_index=True), paths
 
@@ -226,12 +290,13 @@ def process_odds(raw_odds: pd.DataFrame) -> pd.DataFrame:
     if odds.empty:
         return pd.DataFrame(columns=OUTPUT_ODDS_COLUMNS)
 
+    odds = standardize_odds_columns(odds)
     odds["game_date"] = pd.to_datetime(odds["game_date"], errors="coerce").dt.date
     odds["home_team"] = odds["home_team"].apply(normalize_team_name)
     odds["away_team"] = odds["away_team"].apply(normalize_team_name)
-    odds["home_moneyline"] = pd.to_numeric(odds["home_moneyline"], errors="coerce")
-    odds["away_moneyline"] = pd.to_numeric(odds["away_moneyline"], errors="coerce")
     for column in [
+        "home_moneyline",
+        "away_moneyline",
         "opening_home_moneyline",
         "opening_away_moneyline",
         "closing_home_moneyline",
@@ -240,6 +305,9 @@ def process_odds(raw_odds: pd.DataFrame) -> pd.DataFrame:
         if column not in odds.columns:
             odds[column] = np.nan
         odds[column] = pd.to_numeric(odds[column], errors="coerce")
+
+    odds["home_moneyline"] = odds["home_moneyline"].fillna(odds["opening_home_moneyline"])
+    odds["away_moneyline"] = odds["away_moneyline"].fillna(odds["opening_away_moneyline"])
     odds = odds.dropna(
         subset=["game_date", "home_team", "away_team", "home_moneyline", "away_moneyline"]
     )
@@ -253,12 +321,15 @@ def process_odds(raw_odds: pd.DataFrame) -> pd.DataFrame:
 
     open_home_odds = odds["opening_home_moneyline"].fillna(odds["home_moneyline"])
     open_away_odds = odds["opening_away_moneyline"].fillna(odds["away_moneyline"])
+    has_opening = open_home_odds.notna() & open_away_odds.notna()
     (
         odds["raw_open_home_implied_prob"],
         odds["raw_open_away_implied_prob"],
         odds["open_market_home_prob"],
         odds["open_market_away_prob"],
     ) = no_vig_probabilities(open_home_odds, open_away_odds)
+    odds.loc[has_opening, "market_home_prob"] = odds.loc[has_opening, "open_market_home_prob"]
+    odds.loc[has_opening, "market_away_prob"] = odds.loc[has_opening, "open_market_away_prob"]
 
     has_closing = odds["closing_home_moneyline"].notna() & odds["closing_away_moneyline"].notna()
     (
@@ -283,11 +354,14 @@ def process_odds(raw_odds: pd.DataFrame) -> pd.DataFrame:
 
     if "source_file" not in odds.columns:
         odds["source_file"] = ""
-    odds["is_synthetic_odds"] = (
-        odds["source"].apply(contains_synthetic_marker)
-        | odds["sportsbook"].apply(contains_synthetic_marker)
-        | odds["source_file"].apply(contains_synthetic_marker)
-    )
+    metadata_columns = [
+        column
+        for column in ["source", "sportsbook", "market_type", "timestamp", "source_file"]
+        if column in odds.columns
+    ]
+    odds["is_synthetic_odds"] = False
+    for column in metadata_columns:
+        odds["is_synthetic_odds"] = odds["is_synthetic_odds"] | odds[column].apply(contains_synthetic_marker)
 
     odds = odds[OUTPUT_ODDS_COLUMNS].drop_duplicates()
     return odds.sort_values(["game_date", "home_team", "away_team"]).reset_index(drop=True)

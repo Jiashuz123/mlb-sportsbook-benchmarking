@@ -1,1 +1,1 @@
-alpha,split,log_loss,brier_score,accuracy,n_games
+alpha,split,log_loss,brier_score,accuracy,n_games,selected_by_validation_log_loss

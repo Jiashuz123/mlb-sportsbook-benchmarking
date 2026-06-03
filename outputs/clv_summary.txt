@@ -1,0 +1,7 @@
+CLV evaluation summary
+======================
+
+WARNING: Opening and closing probabilities from real non-synthetic odds are unavailable.
+Synthetic/test odds rows: 30
+Closing line value cannot be evaluated yet.
+Closing odds must only be used for evaluation, never as model inputs.

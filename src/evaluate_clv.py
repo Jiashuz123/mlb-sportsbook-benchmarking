@@ -49,8 +49,10 @@ def evaluate_threshold(data: pd.DataFrame, threshold: float) -> dict:
             "n_bets": 0,
             "home_bets": 0,
             "away_bets": 0,
-            "clv_positive_rate": np.nan,
+            "pct_positive_clv": np.nan,
             "avg_clv": np.nan,
+            "avg_clv_home": np.nan,
+            "avg_clv_away": np.nan,
         }
 
     bets["side_taken"] = np.where(edge_open.loc[bets.index] > threshold, "home", "away")
@@ -59,13 +61,17 @@ def evaluate_threshold(data: pd.DataFrame, threshold: float) -> dict:
         bets[CLOSE_PROB_COLUMN] - bets[OPEN_PROB_COLUMN],
         (1 - bets[CLOSE_PROB_COLUMN]) - (1 - bets[OPEN_PROB_COLUMN]),
     )
+    home_clv = bets.loc[bets["side_taken"] == "home", "clv"]
+    away_clv = bets.loc[bets["side_taken"] == "away", "clv"]
     return {
         "threshold": threshold,
         "n_bets": len(bets),
         "home_bets": int((bets["side_taken"] == "home").sum()),
         "away_bets": int((bets["side_taken"] == "away").sum()),
-        "clv_positive_rate": float((bets["clv"] > 0).mean()),
+        "pct_positive_clv": float((bets["clv"] > 0).mean()),
         "avg_clv": float(bets["clv"].mean()),
+        "avg_clv_home": float(home_clv.mean()) if not home_clv.empty else np.nan,
+        "avg_clv_away": float(away_clv.mean()) if not away_clv.empty else np.nan,
     }
 
 
@@ -94,8 +100,10 @@ def write_unavailable_outputs(data: pd.DataFrame) -> str:
             "n_bets",
             "home_bets",
             "away_bets",
-            "clv_positive_rate",
+            "pct_positive_clv",
             "avg_clv",
+            "avg_clv_home",
+            "avg_clv_away",
         ]
     ).to_csv(RESULTS_OUTPUT_PATH, index=False)
     SUMMARY_OUTPUT_PATH.write_text(summary, encoding="utf-8")

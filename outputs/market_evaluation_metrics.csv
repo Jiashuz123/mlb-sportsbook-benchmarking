@@ -1,1 +1,1 @@
-model_name,split,accuracy,log_loss,brier_score,brier_skill_vs_0_50,brier_skill_vs_sportsbook,n_games
+model_name,split,accuracy,log_loss,brier_score,brier_skill_vs_0_50,brier_skill_vs_sportsbook_open,brier_skill_vs_sportsbook_close,n_games

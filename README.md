@@ -204,7 +204,7 @@ python src/backtest.py --use-real-market --allow-proxy
 
 `data/raw/odds/test_realistic_odds_small.csv` is a synthetic 30-game odds file used only to verify that odds ingestion, no-vig probability conversion, prediction merging, and real-market backtest plumbing work end to end.
 
-Rows with `source`, `sportsbook`, or filename values containing `synthetic`, `template`, or `fake` are flagged in the odds audit and backtest summary. Synthetic odds should never be interpreted as model performance or real trading performance.
+Rows with `source`, `sportsbook`, filename, or metadata values containing `synthetic`, `template`, `fake`, or `test` are flagged in the odds audit and backtest summary. Synthetic odds should never be interpreted as model performance or real trading performance.
 
 Real odds should be placed in `data/raw/odds/`, then processed with:
 
@@ -226,6 +226,29 @@ The next goal is to add real opening and closing moneylines, convert them into n
 - Does it produce positive ROI after vig and realistic friction?
 
 Proxy and synthetic results are not market-beating claims. Elo proxy backtests and synthetic odds tests only verify modeling and backtest infrastructure.
+
+## Real Sportsbook Benchmark
+
+The model is not market-ready until real historical sportsbook odds are merged. The true benchmark is not whether the model beats `0.50` or Elo; it is whether the calibrated model can add value beyond sportsbook-implied probabilities.
+
+Opening odds should be used for simulated bet decisions because those are the prices the model is trying to evaluate before the game. Closing odds should be used only for evaluation, especially closing line value, and must not be used as model inputs for an opening-line prediction.
+
+The next benchmark goals are:
+
+- Lower log loss than sportsbook opening probabilities.
+- Lower Brier score than sportsbook opening probabilities.
+- Positive Brier Skill Score versus the sportsbook.
+- Positive closing line value when closing odds are available.
+
+Place real odds files in `data/raw/odds/` and run:
+
+```bash
+python src/odds.py
+python src/market_evaluate.py
+python src/evaluate_clv.py
+```
+
+See `docs/real_odds_collection_guide.md` for the expected schema and accepted column aliases.
 
 ## Data Needed To Compete Against Sportsbooks
 
