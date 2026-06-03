@@ -65,6 +65,12 @@ python src/backtest.py --use-real-market --allow-proxy
 
 Limitation: until real odds files are added, the project should not claim the model beats the real market.
 
+## Testing the Odds Merge
+
+`data/raw/odds/test_realistic_odds_small.csv` is a synthetic 30-game odds file used only to verify that odds ingestion, no-vig probability conversion, prediction merging, and real-market backtest plumbing work end to end.
+
+Rows with `source` values containing `synthetic`, `template`, or `fake` are flagged in the backtest summary. Synthetic odds should never be interpreted as model performance or real trading performance.
+
 ## TODO
 
 - Collect historical MLB game data.

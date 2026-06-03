@@ -1,0 +1,14 @@
+Synthetic odds test summary
+===========================
+
+Synthetic odds rows in backtest input: 30
+Rows with market probabilities matched: 30
+Match rate: 100%
+Real-market no-proxy backtest ran: True
+Number of trades: 30
+Synthetic source detected: True
+Synthetic sources: is_synthetic_odds, synthetic_merge_test
+
+WARNING: This was only a merge/backtest plumbing test.
+The odds are synthetic and must not be interpreted as real model or trading performance.
+Next step: replace synthetic odds with real historical odds.

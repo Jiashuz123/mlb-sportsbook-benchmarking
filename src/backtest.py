@@ -17,6 +17,7 @@ PROFIT_CURVE_OUTPUT_PATH = Path("outputs/backtest_profit_curve.csv")
 PROFIT_CURVE_PNG_PATH = Path("outputs/backtest_profit_curve.png")
 THRESHOLD_PNG_PATH = Path("outputs/backtest_threshold_comparison.png")
 SUMMARY_OUTPUT_PATH = Path("outputs/backtest_summary.txt")
+SYNTHETIC_TEST_SUMMARY_OUTPUT_PATH = Path("outputs/synthetic_odds_test_summary.txt")
 
 MODEL_PROBABILITY_CANDIDATES = [
     "calibrated_logistic_prob",
@@ -34,6 +35,7 @@ PRIMARY_SPLITS = ["validation", "test"]
 STARTING_BANKROLL = 100.0
 STAKE = 1.0
 MIN_TRADES_FOR_BEST = 50
+SYNTHETIC_SOURCE_MARKERS = ["synthetic", "template", "fake"]
 
 
 def parse_args() -> argparse.Namespace:
@@ -111,10 +113,13 @@ def validate_inputs(data: pd.DataFrame, model_column: str) -> list[str]:
     if not set(data["home_win"].unique()).issubset({0, 1}):
         raise ValueError("home_win contains values other than 0 and 1.")
 
-    primary_years = set(data.loc[data["split"].isin(PRIMARY_SPLITS), "season"].unique())
-    if primary_years != {2023, 2024}:
+    primary_years = sorted(
+        int(season)
+        for season in data.loc[data["split"].isin(PRIMARY_SPLITS), "season"].unique()
+    )
+    if set(primary_years) != {2023, 2024}:
         warnings.append(
-            f"Primary backtest splits should cover only 2023 and 2024; found {sorted(primary_years)}."
+            f"Primary backtest splits should cover only 2023 and 2024; found {primary_years}."
         )
 
     training_rows = len(data[data["split"] == "train"])
@@ -124,6 +129,34 @@ def validate_inputs(data: pd.DataFrame, model_column: str) -> list[str]:
         )
 
     return warnings
+
+
+def detect_synthetic_market_source(data: pd.DataFrame) -> tuple[bool, list[str]]:
+    """Detect synthetic/template/fake market sources in the backtest rows."""
+    flagged_by_column = False
+    if "is_synthetic_odds" in data.columns:
+        flagged_by_column = data["is_synthetic_odds"].fillna(False).astype(bool).any()
+
+    if "source" not in data.columns:
+        return flagged_by_column, ["is_synthetic_odds"] if flagged_by_column else []
+
+    sources = (
+        data["source"]
+        .dropna()
+        .astype(str)
+        .str.strip()
+    )
+    flagged_sources = sorted(
+        {
+            source
+            for source in sources
+            if any(marker in source.lower() for marker in SYNTHETIC_SOURCE_MARKERS)
+        }
+    )
+    if flagged_by_column:
+        flagged_sources.append("is_synthetic_odds")
+        flagged_sources = sorted(set(flagged_sources))
+    return bool(flagged_sources), flagged_sources
 
 
 def prepare_backtest_data(
@@ -181,6 +214,16 @@ def prepare_backtest_data(
         using_proxy_market = True
 
     backtest_data["market_home_prob_used"] = backtest_data["market_home_prob_used"].clip(0.01, 0.99)
+    synthetic_flag = (
+        backtest_data["is_synthetic_odds"].fillna(False).astype(bool)
+        if "is_synthetic_odds" in backtest_data.columns
+        else pd.Series(False, index=backtest_data.index)
+    )
+    backtest_data["market_data_type"] = np.where(
+        synthetic_flag,
+        "synthetic_test",
+        np.where(backtest_data["market_probability_source"] == "elo_proxy", "elo_proxy", "real_market"),
+    )
     backtest_data["edge_home"] = (
         backtest_data["model_home_prob"] - backtest_data["market_home_prob_used"]
     )
@@ -262,6 +305,7 @@ def build_trades_for_setting(
             "threshold",
             "fee_setting",
             "side_taken",
+            "market_data_type",
             "stake",
             "profit",
             "cumulative_profit",
@@ -287,6 +331,7 @@ def summarize_trade_subset(
             "threshold": threshold,
             "split": split_name,
             "fee_setting": fee_setting,
+            "market_data_type": "none",
             "n_games": n_games,
             "n_trades": 0,
             "trade_rate": 0.0,
@@ -313,6 +358,11 @@ def summarize_trade_subset(
         "threshold": threshold,
         "split": split_name,
         "fee_setting": fee_setting,
+        "market_data_type": (
+            "synthetic_test"
+            if "synthetic_test" in set(trades.get("market_data_type", pd.Series(dtype=str)))
+            else "real_market"
+        ),
         "n_games": n_games,
         "n_trades": n_trades,
         "trade_rate": n_trades / n_games if n_games else 0.0,
@@ -528,6 +578,8 @@ def build_summary(
     model_column: str,
     market_column: str,
     using_proxy_market: bool,
+    synthetic_source_detected: bool,
+    synthetic_sources: list[str],
     warnings: list[str],
     results: pd.DataFrame,
 ) -> str:
@@ -562,6 +614,14 @@ def build_summary(
         f"Model probability: {model_column}",
         f"Market/proxy probability: {market_column}",
     ]
+    if synthetic_source_detected:
+        lines.extend(
+            [
+                "WARNING: Synthetic/template/fake odds source detected.",
+                f"Synthetic-test sources: {', '.join(synthetic_sources)}",
+                "These results are synthetic-test only and must not be interpreted as real market performance.",
+            ]
+        )
     if using_proxy_market:
         lines.extend(
             [
@@ -593,11 +653,57 @@ def build_summary(
     return "\n".join(lines)
 
 
+def build_synthetic_test_summary(
+    backtest_data: pd.DataFrame,
+    results: pd.DataFrame,
+    synthetic_source_detected: bool,
+    synthetic_sources: list[str],
+) -> str:
+    """Build a focused summary for synthetic odds merge/backtest tests."""
+    synthetic_rows = 0
+    if "source" in backtest_data.columns:
+        source_text = backtest_data["source"].fillna("").astype(str).str.lower()
+        synthetic_rows = int(
+            source_text.apply(
+                lambda value: any(marker in value for marker in SYNTHETIC_SOURCE_MARKERS)
+            ).sum()
+        )
+
+    matched_rows = int(backtest_data["market_home_prob_used"].notna().sum())
+    no_proxy_ran = len(backtest_data) > 0 and not results.empty
+    match_rate = matched_rows / synthetic_rows if synthetic_rows else 0.0
+    n_trades = int(results.loc[results["split"] == "test", "n_trades"].max()) if not results.empty else 0
+
+    lines = [
+        "Synthetic odds test summary",
+        "===========================",
+        "",
+        f"Synthetic odds rows in backtest input: {synthetic_rows}",
+        f"Rows with market probabilities matched: {matched_rows}",
+        f"Match rate: {match_rate:.0%}",
+        f"Real-market no-proxy backtest ran: {no_proxy_ran}",
+        f"Number of trades: {n_trades}",
+        f"Synthetic source detected: {synthetic_source_detected}",
+    ]
+    if synthetic_sources:
+        lines.append(f"Synthetic sources: {', '.join(synthetic_sources)}")
+    lines.extend(
+        [
+            "",
+            "WARNING: This was only a merge/backtest plumbing test.",
+            "The odds are synthetic and must not be interpreted as real model or trading performance.",
+            "Next step: replace synthetic odds with real historical odds.",
+        ]
+    )
+    return "\n".join(lines)
+
+
 def save_outputs(
     results: pd.DataFrame,
     trades: pd.DataFrame,
     profit_curve: pd.DataFrame,
     summary: str,
+    synthetic_summary: str | None = None,
 ) -> None:
     """Save backtest artifacts."""
     RESULTS_OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -605,6 +711,8 @@ def save_outputs(
     trades.to_csv(TRADES_OUTPUT_PATH, index=False)
     profit_curve.to_csv(PROFIT_CURVE_OUTPUT_PATH, index=False)
     SUMMARY_OUTPUT_PATH.write_text(summary, encoding="utf-8")
+    if synthetic_summary is not None:
+        SYNTHETIC_TEST_SUMMARY_OUTPUT_PATH.write_text(synthetic_summary, encoding="utf-8")
 
 
 def update_best_plot_inputs(results: pd.DataFrame, trades: pd.DataFrame) -> tuple[pd.Series | None, pd.DataFrame]:
@@ -631,6 +739,11 @@ def main() -> None:
     )
     warnings = validate_inputs(backtest_data, model_column)
     warnings.extend(market_warnings)
+    synthetic_source_detected, synthetic_sources = detect_synthetic_market_source(backtest_data)
+    if synthetic_source_detected:
+        warnings.append(
+            "Synthetic/template/fake odds source detected; results are synthetic-test only."
+        )
     if using_proxy_market:
         warnings.append(
             "Using elo_home_prob as proxy_market_home_prob for at least some games."
@@ -642,11 +755,21 @@ def main() -> None:
         model_column,
         market_description,
         using_proxy_market,
+        synthetic_source_detected,
+        synthetic_sources,
         warnings,
         results,
     )
+    synthetic_summary = None
+    if synthetic_source_detected:
+        synthetic_summary = build_synthetic_test_summary(
+            backtest_data,
+            results,
+            synthetic_source_detected,
+            synthetic_sources,
+        )
 
-    save_outputs(results, trades, profit_curve, summary)
+    save_outputs(results, trades, profit_curve, summary, synthetic_summary)
     plot_outputs(results, profit_curve, best_test)
 
     for warning in warnings:

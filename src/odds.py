@@ -38,7 +38,10 @@ OUTPUT_ODDS_COLUMNS = [
     "sportsbook",
     "timestamp",
     "source",
+    "is_synthetic_odds",
 ]
+
+SYNTHETIC_SOURCE_MARKERS = ["synthetic", "fake", "template"]
 
 TEAM_NAME_MAP = {
     "ARI": "Arizona Diamondbacks",
@@ -132,6 +135,14 @@ def american_to_implied_prob(odds: float) -> float:
     return 100 / (odds + 100)
 
 
+def contains_synthetic_marker(value: object) -> bool:
+    """Return True when a value is labeled as synthetic, fake, or template."""
+    if pd.isna(value):
+        return False
+    value = str(value).lower()
+    return any(marker in value for marker in SYNTHETIC_SOURCE_MARKERS)
+
+
 def create_sample_template() -> None:
     """Create a fake manual odds template that should not be ingested."""
     RAW_ODDS_DIR.mkdir(parents=True, exist_ok=True)
@@ -214,6 +225,14 @@ def process_odds(raw_odds: pd.DataFrame) -> pd.DataFrame:
         if column not in odds.columns:
             odds[column] = ""
 
+    if "source_file" not in odds.columns:
+        odds["source_file"] = ""
+    odds["is_synthetic_odds"] = (
+        odds["source"].apply(contains_synthetic_marker)
+        | odds["sportsbook"].apply(contains_synthetic_marker)
+        | odds["source_file"].apply(contains_synthetic_marker)
+    )
+
     odds = odds[OUTPUT_ODDS_COLUMNS].drop_duplicates()
     return odds.sort_values(["game_date", "home_team", "away_team"]).reset_index(drop=True)
 
@@ -249,6 +268,7 @@ def merge_odds_with_predictions() -> tuple[pd.DataFrame, str]:
         "sportsbook",
         "timestamp",
         "source",
+        "is_synthetic_odds",
     ]
     for column in market_columns:
         if column not in odds_merge.columns:
@@ -261,6 +281,9 @@ def merge_odds_with_predictions() -> tuple[pd.DataFrame, str]:
         validate="many_to_one",
     )
     merged["has_real_market_prob"] = merged["market_home_prob"].notna()
+    if "is_synthetic_odds" not in merged.columns:
+        merged["is_synthetic_odds"] = False
+    merged["is_synthetic_odds"] = merged["is_synthetic_odds"].fillna(False).astype(bool)
     merged.to_csv(PREDICTIONS_WITH_MARKET_OUTPUT_PATH, index=False)
 
     matched_games = int(merged["has_real_market_prob"].sum())
@@ -272,6 +295,8 @@ def merge_odds_with_predictions() -> tuple[pd.DataFrame, str]:
     odds_keys = odds_merge[merge_keys].drop_duplicates() if not odds_merge.empty else pd.DataFrame(columns=merge_keys)
     unmatched_odds = odds_keys.merge(prediction_keys, on=merge_keys, how="left", indicator=True)
     unmatched_odds = unmatched_odds[unmatched_odds["_merge"] == "left_only"][merge_keys]
+    odds_rows_matched = odds_rows - len(unmatched_odds)
+    odds_row_match_rate = odds_rows_matched / odds_rows if odds_rows else 0.0
 
     match_rate_by_season = (
         merged.groupby("season")["has_real_market_prob"].mean().to_string()
@@ -290,7 +315,8 @@ def merge_odds_with_predictions() -> tuple[pd.DataFrame, str]:
         f"Prediction rows: {prediction_rows}",
         f"Odds rows: {odds_rows}",
         f"Matched games: {matched_games}",
-        f"Match rate overall: {match_rate:.4f}",
+        f"Prediction coverage match rate overall: {match_rate:.4f}",
+        f"Odds row match rate: {odds_row_match_rate:.4f}",
         "",
         "Match rate by season:",
         match_rate_by_season,
@@ -303,11 +329,27 @@ def merge_odds_with_predictions() -> tuple[pd.DataFrame, str]:
         "Sample unmatched odds rows:",
         sample_unmatched_odds.to_string(index=False),
     ]
+    synthetic_odds_rows = int(odds["is_synthetic_odds"].sum()) if "is_synthetic_odds" in odds.columns else 0
+    if synthetic_odds_rows:
+        audit_lines.extend(
+            [
+                "",
+                f"WARNING: Processed {synthetic_odds_rows} synthetic/test odds rows.",
+                "Synthetic odds are for pipeline testing only and must not be interpreted as real market data.",
+            ]
+        )
     if match_rate < 0.80:
         audit_lines.extend(
             [
                 "",
-                "WARNING: Odds match rate is below 80%. Check dates, team names, and file coverage before using real-market results.",
+                "WARNING: Prediction coverage is below 80%. This is expected for small merge tests, but full real-market backtests need broader odds coverage.",
+            ]
+        )
+    if odds_rows and odds_row_match_rate < 0.80:
+        audit_lines.extend(
+            [
+                "",
+                "WARNING: Odds row match rate is below 80%. Check dates and team names before using real-market results.",
             ]
         )
 

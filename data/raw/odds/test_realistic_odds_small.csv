@@ -1,0 +1,31 @@
+game_date,home_team,away_team,home_moneyline,away_moneyline,sportsbook,timestamp,source
+2024-03-20,San Diego Padres,Los Angeles Dodgers,-145,125,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-21,Los Angeles Dodgers,San Diego Padres,120,-140,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-28,Texas Rangers,Chicago Cubs,-180,160,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-28,Tampa Bay Rays,Toronto Blue Jays,135,-155,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-28,Seattle Mariners,Boston Red Sox,-115,105,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-28,San Diego Padres,San Francisco Giants,150,-170,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-28,Oakland Athletics,Cleveland Guardians,-210,185,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-28,Miami Marlins,Pittsburgh Pirates,105,-125,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-28,Los Angeles Dodgers,St. Louis Cardinals,-130,110,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-28,Kansas City Royals,Minnesota Twins,175,-200,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-28,Houston Astros,New York Yankees,-155,135,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-28,Cincinnati Reds,Washington Nationals,125,-145,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-28,Chicago White Sox,Detroit Tigers,-200,175,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-28,Baltimore Orioles,Los Angeles Angels,145,-165,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-28,Arizona Diamondbacks,Colorado Rockies,-110,100,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-29,Tampa Bay Rays,Toronto Blue Jays,160,-180,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-29,Seattle Mariners,Boston Red Sox,-170,150,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-29,San Diego Padres,San Francisco Giants,100,-120,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-29,Philadelphia Phillies,Atlanta Braves,-220,190,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-29,Oakland Athletics,Cleveland Guardians,190,-215,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-29,New York Mets,Milwaukee Brewers,-125,115,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-29,Miami Marlins,Pittsburgh Pirates,140,-160,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-29,Los Angeles Dodgers,St. Louis Cardinals,-190,170,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-29,Houston Astros,New York Yankees,110,-130,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-29,Arizona Diamondbacks,Colorado Rockies,-150,130,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-30,Texas Rangers,Chicago Cubs,155,-175,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-30,Tampa Bay Rays,Toronto Blue Jays,-215,185,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-30,Seattle Mariners,Boston Red Sox,115,-135,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-30,San Diego Padres,San Francisco Giants,-135,120,synthetic,2024-01-01T00:00:00,synthetic_merge_test
+2024-03-30,Philadelphia Phillies,Atlanta Braves,180,-210,synthetic,2024-01-01T00:00:00,synthetic_merge_test

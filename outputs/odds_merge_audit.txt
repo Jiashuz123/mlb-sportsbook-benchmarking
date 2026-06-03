@@ -2,18 +2,19 @@ Odds merge audit
 ================
 
 Prediction rows: 13045
-Odds rows: 0
-Matched games: 0
-Match rate overall: 0.0000
+Odds rows: 30
+Matched games: 30
+Prediction coverage match rate overall: 0.0023
+Odds row match rate: 1.0000
 
 Match rate by season:
 season
-2019    0.0
-2020    0.0
-2021    0.0
-2022    0.0
-2023    0.0
-2024    0.0
+2019    0.000000
+2020    0.000000
+2021    0.000000
+2022    0.000000
+2023    0.000000
+2024    0.012351
 
 Unmatched odds rows: 0
 
@@ -35,4 +36,7 @@ Empty DataFrame
 Columns: [game_date, home_team, away_team]
 Index: []
 
-WARNING: Odds match rate is below 80%. Check dates, team names, and file coverage before using real-market results.
+WARNING: Processed 30 synthetic/test odds rows.
+Synthetic odds are for pipeline testing only and must not be interpreted as real market data.
+
+WARNING: Prediction coverage is below 80%. This is expected for small merge tests, but full real-market backtests need broader odds coverage.
