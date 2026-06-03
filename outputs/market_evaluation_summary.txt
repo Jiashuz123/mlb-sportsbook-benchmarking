@@ -1,0 +1,8 @@
+Market evaluation summary
+=========================
+
+WARNING: Real non-synthetic market odds are unavailable.
+Rows with synthetic/test odds: 30
+Real market evaluation cannot be completed yet.
+Blend search requires real market odds and was not run.
+Next step: add real historical opening/closing moneylines and rerun python src/odds.py.

@@ -213,6 +213,20 @@ python src/odds.py
 python src/backtest.py --use-real-market --no-proxy
 ```
 
+## Pivot Toward Sportsbook Benchmarking
+
+The current model beats simple baselines, but that is not enough. The real benchmark is sportsbook-implied probability, because sportsbook prices represent the market that a model would need to improve on.
+
+The next goal is to add real opening and closing moneylines, convert them into no-vig probabilities, and test whether the calibrated model can improve over market prices. The key questions are:
+
+- Does the model have lower log loss than the sportsbook?
+- Does the model have lower Brier score than the sportsbook?
+- Does it produce positive Brier Skill Score versus the sportsbook?
+- Does it show positive closing line value?
+- Does it produce positive ROI after vig and realistic friction?
+
+Proxy and synthetic results are not market-beating claims. Elo proxy backtests and synthetic odds tests only verify modeling and backtest infrastructure.
+
 ## AI Usage Disclosure
 
 AI assistance was used for code scaffolding, debugging, documentation drafting, and generating validation checks. Human decisions guided the project scope, evaluation design, interpretation, and final conclusions.
