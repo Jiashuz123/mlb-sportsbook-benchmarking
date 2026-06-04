@@ -1,0 +1,37 @@
+Kaggle odds standardization audit
+=================================
+
+Raw row count: 45530
+Standardized game count: 22152
+Date range: 2012-03-28 to 2021-10-03
+Seasons covered: [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021]
+Missing moneyline count: 0
+Duplicate game count: 0
+Rows that could not be paired: 2
+Ambiguous duplicate merge-key games removed: 612
+
+Sample standardized rows:
+ game_date  season            home_team             away_team  home_moneyline  away_moneyline  market_home_prob  market_away_prob  raw_home_implied_prob  raw_away_implied_prob               sportsbook                source  is_synthetic_odds
+2012-03-28    2012    Oakland Athletics      Seattle Mariners           120.0          -140.0          0.437956          0.562044               0.454545               0.583333 unknown_kaggle_consensus kaggle_mlb_vegas_odds              False
+2012-03-29    2012    Oakland Athletics      Seattle Mariners          -112.0          -108.0          0.504330          0.495670               0.528302               0.519231 unknown_kaggle_consensus kaggle_mlb_vegas_odds              False
+2012-04-04    2012        Miami Marlins   St. Louis Cardinals          -180.0           160.0          0.625668          0.374332               0.642857               0.384615 unknown_kaggle_consensus kaggle_mlb_vegas_odds              False
+2012-04-05    2012         Chicago Cubs  Washington Nationals           119.0          -139.0          0.439815          0.560185               0.456621               0.581590 unknown_kaggle_consensus kaggle_mlb_vegas_odds              False
+2012-04-05    2012      Cincinnati Reds         Miami Marlins          -130.0           110.0          0.542744          0.457256               0.565217               0.476190 unknown_kaggle_consensus kaggle_mlb_vegas_odds              False
+2012-04-05    2012    Cleveland Indians     Toronto Blue Jays          -102.0          -118.0          0.482636          0.517364               0.504950               0.541284 unknown_kaggle_consensus kaggle_mlb_vegas_odds              False
+2012-04-05    2012       Detroit Tigers        Boston Red Sox          -144.0           124.0          0.569331          0.430669               0.590164               0.446429 unknown_kaggle_consensus kaggle_mlb_vegas_odds              False
+2012-04-05    2012        New York Mets        Atlanta Braves          -111.0          -109.0          0.502165          0.497835               0.526066               0.521531 unknown_kaggle_consensus kaggle_mlb_vegas_odds              False
+2012-04-05    2012   Pittsburgh Pirates Philadelphia Phillies           135.0          -155.0          0.411788          0.588212               0.425532               0.607843 unknown_kaggle_consensus kaggle_mlb_vegas_odds              False
+2012-04-05    2012     San Diego Padres   Los Angeles Dodgers           135.0          -155.0          0.411788          0.588212               0.425532               0.607843 unknown_kaggle_consensus kaggle_mlb_vegas_odds              False
+2012-04-06    2012 Arizona Diamondbacks  San Francisco Giants          -113.0          -107.0          0.506496          0.493504               0.530516               0.516908 unknown_kaggle_consensus kaggle_mlb_vegas_odds              False
+2012-04-06    2012    Baltimore Orioles       Minnesota Twins          -115.0          -105.0          0.510834          0.489166               0.534884               0.512195 unknown_kaggle_consensus kaggle_mlb_vegas_odds              False
+2012-04-06    2012       Houston Astros      Colorado Rockies           110.0          -130.0          0.457256          0.542744               0.476190               0.565217 unknown_kaggle_consensus kaggle_mlb_vegas_odds              False
+2012-04-06    2012   Los Angeles Angels    Kansas City Royals          -230.0           200.0          0.676471          0.323529               0.696970               0.333333 unknown_kaggle_consensus kaggle_mlb_vegas_odds              False
+2012-04-06    2012    Milwaukee Brewers   St. Louis Cardinals          -125.0           105.0          0.532468          0.467532               0.555556               0.487805 unknown_kaggle_consensus kaggle_mlb_vegas_odds              False
+2012-04-06    2012    Oakland Athletics      Seattle Mariners          -152.0           132.0          0.583223          0.416777               0.603175               0.431034 unknown_kaggle_consensus kaggle_mlb_vegas_odds              False
+2012-04-06    2012     San Diego Padres   Los Angeles Dodgers          -123.0           103.0          0.528232          0.471768               0.551570               0.492611 unknown_kaggle_consensus kaggle_mlb_vegas_odds              False
+2012-04-06    2012       Tampa Bay Rays      New York Yankees           110.0          -130.0          0.457256          0.542744               0.476190               0.565217 unknown_kaggle_consensus kaggle_mlb_vegas_odds              False
+2012-04-06    2012        Texas Rangers     Chicago White Sox          -184.0           164.0          0.631054          0.368946               0.647887               0.378788 unknown_kaggle_consensus kaggle_mlb_vegas_odds              False
+2012-04-07    2012 Arizona Diamondbacks  San Francisco Giants          -105.0          -105.0          0.500000          0.500000               0.512195               0.512195 unknown_kaggle_consensus kaggle_mlb_vegas_odds              False
+
+Warnings:
+WARNING: 2 schedule-side rows could not be paired to odds.

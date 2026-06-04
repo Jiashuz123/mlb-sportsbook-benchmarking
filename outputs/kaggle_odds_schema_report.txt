@@ -1,0 +1,127 @@
+Kaggle MLB odds schema report
+==============================
+
+File name: data\raw\odds\oddsData.csv.zip
+Zip contents: ['oddsData.csv']
+CSV member used: oddsData.csv
+Shape: (45530, 10)
+
+Columns:
+date
+at
+team
+gameNumber
+line
+runLine
+runLineOdds
+total
+overOdds
+underOdds
+
+Dtypes:
+date               str
+at                 str
+team               str
+gameNumber       int64
+line             int64
+runLine        float64
+runLineOdds    float64
+total          float64
+overOdds         int64
+underOdds        int64
+
+First 20 rows:
+      date at team  gameNumber  line  runLine  runLineOdds  total  overOdds  underOdds
+2021-05-27  V  COL           1   115      1.5       -220.0    5.0      -120        100
+2021-05-27  H  NYM           1  -125     -1.5        195.0    5.0      -120        100
+2021-05-29  V  COL           1   124      1.5       -230.0    5.0      -120        100
+2021-05-29  H  PIT           1  -134     -1.5        200.0    5.0      -120        100
+2021-06-18  V   TB           1  -101      1.5       -215.0    7.5      -120        100
+2021-06-18  H  SEA           1  -109     -1.5        190.0    7.5      -120        100
+2021-07-10  V  ATL           1   100      1.5       -215.0    7.0      -120        100
+2021-07-10  H  MIA           1  -110     -1.5        190.0    7.0      -120        100
+2021-07-19  V  CHC           1  -111     -1.5        143.0    8.5      -112        100
+2021-07-19  V  NYM           1  -101      1.5       -189.0   11.0      -113        100
+2021-07-19  H  CIN           1  -108     -1.5        168.0   11.0      -113        100
+2021-07-19  H  STL           1   103      1.5       -159.0    8.5      -112        100
+2021-09-21  V   SF           1   100      1.5       -215.0    7.5      -120        100
+2021-09-21  H   SD           1  -110     -1.5        190.0    7.5      -120        100
+2021-10-01  V  BAL           1   319      1.5        167.0    9.5      -118        102
+2021-10-01  V  CLE           1  -111     -1.5        137.0    8.5      -118        102
+2021-10-01  V  COL           1  -113     -1.5        137.0    9.0      -118        102
+2021-10-01  V  NYM           1   106      1.5       -188.0    8.0      -118        102
+2021-10-01  V  OAK           1   125      1.5       -163.0    8.0      -118        102
+2021-10-01  H  ARI           1   105      1.5       -153.0    9.0      -118        102
+
+Last 20 rows:
+      date at team  gameNumber  line  runLine  runLineOdds  total  overOdds  underOdds
+2012-09-23  V  ARI           1  -132     -1.5          NaN   10.5      -105       -115
+2012-04-20  H  BOS           1  -111     -1.5          NaN   10.5      -105       -115
+2012-05-13  H  NYY           1  -200     -1.5          NaN   10.5      -105       -115
+2012-06-16  H  TEX           1  -190     -1.5          NaN   10.5      -105       -115
+2012-06-21  H  DET           1  -112     -1.5          NaN   10.5      -105       -115
+2012-06-22  H  BOS           1  -195     -1.5          NaN   10.5      -105       -115
+2012-06-30  H  BAL           1  -120     -1.5          NaN   10.5      -105       -115
+2012-07-30  H  TEX           1  -154     -1.5          NaN   10.5      -105       -115
+2012-08-12  H  TEX           1  -137     -1.5          NaN   10.5      -105       -115
+2012-08-18  H  COL           1  -123     -1.5          NaN   10.5      -105       -115
+2012-09-26  H  COL           1  -140     -1.5          NaN   10.5      -105       -115
+2012-08-02  V  STL           1  -158     -1.5          NaN   11.0      -105       -115
+2012-06-20  H  NYY           1  -160     -1.5          NaN   11.0      -105       -115
+2012-06-23  H  TEX           1  -280     -1.5          NaN   11.0      -105       -115
+2012-07-06  H  TEX           1  -155     -1.5          NaN   11.0      -105       -115
+2012-07-08  H  TEX           1  -200     -1.5          NaN   11.0      -105       -115
+2012-07-14  H  NYY           1  -130     -1.5          NaN   11.0      -105       -115
+2012-08-15  H  COL           1  -114     -1.5          NaN   11.0      -105       -115
+2012-06-28  V  WSH           1  -150     -1.5          NaN   11.5      -105       -115
+2012-05-20  H  CHC           1  -112     -1.5          NaN   11.5      -105       -115
+
+Missing values:
+date              0
+at                0
+team              0
+gameNumber        0
+line              0
+runLine         438
+runLineOdds    9722
+total             0
+overOdds          0
+underOdds         0
+
+Date range: 2012-03-28 to 2021-10-03
+Seasons covered: [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021]
+
+Unique teams (30):
+ARI, ATL, BAL, BOS, CHC, CIN, CLE, COL, CWS, DET, HOU, KC, LAA, LAD, MIA, MIL, MIN, NYM, NYY, OAK, PHI, PIT, SD, SEA, SF, STL, TB, TEX, TOR, WSH
+
+Counts of H and V rows:
+at
+V    22765
+H    22765
+
+Whether rows are one row per team: Mixed / needs caution
+
+Whether each game can be paired into one home row and one away row:
+Pairable date+gameNumber groups with one H and one V: 235 / 1965
+First suspicious groups:
+date        gameNumber
+2012-04-05  1                             HHHHHHHVVVVVVV
+2012-04-06  1                         HHHHHHHHHVVVVVVVVV
+2012-04-07  1             HHHHHHHHHHHHHHHVVVVVVVVVVVVVVV
+2012-04-08  1               HHHHHHHHHHHHHHVVVVVVVVVVVVVV
+2012-04-09  1                   HHHHHHHHHHHHVVVVVVVVVVVV
+2012-04-10  1                     HHHHHHHHHHHVVVVVVVVVVV
+2012-04-11  1             HHHHHHHHHHHHHHHVVVVVVVVVVVVVVV
+2012-04-12  1                         HHHHHHHHHVVVVVVVVV
+2012-04-13  1             HHHHHHHHHHHHHHHVVVVVVVVVVVVVVV
+2012-04-14  1             HHHHHHHHHHHHHHHVVVVVVVVVVVVVVV
+2012-04-15  1             HHHHHHHHHHHHHHHVVVVVVVVVVVVVVV
+2012-04-16  1                       HHHHHHHHHHVVVVVVVVVV
+2012-04-17  1             HHHHHHHHHHHHHHHVVVVVVVVVVVVVVV
+2012-04-18  1             HHHHHHHHHHHHHHHVVVVVVVVVVVVVVV
+2012-04-19  1                   HHHHHHHHHHHHVVVVVVVVVVVV
+2012-04-20  1               HHHHHHHHHHHHHHVVVVVVVVVVVVVV
+2012-04-21  1             HHHHHHHHHHHHHHHVVVVVVVVVVVVVVV
+2012-04-22  1                   HHHHHHHHHHHHVVVVVVVVVVVV
+2012-04-23  1                         HHHHHHHHHVVVVVVVVV
+2012-04-24  1             HHHHHHHHHHHHHHHVVVVVVVVVVVVVVV

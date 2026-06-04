@@ -1,0 +1,1 @@
+Kaggle oddsData.csv contains a single moneyline column named line. Without a verified opening and closing distinction, closing line value cannot be evaluated from this dataset.

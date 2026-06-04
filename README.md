@@ -250,6 +250,35 @@ python src/evaluate_clv.py
 
 See `docs/real_odds_collection_guide.md` for the expected schema and accepted column aliases.
 
+## Kaggle MLB Vegas Odds Benchmark
+
+Princeton odds data was preferred because it is documented as including opening and closing moneylines, which would support both bet simulation and closing line value analysis. The Princeton file server was not accessible during this project pass, so Kaggle `oddsData.csv` was used as a fallback real sportsbook odds benchmark.
+
+The Kaggle file covers MLB odds from 2012-2021 and uses one row per team. The `line` column is treated as a single market moneyline. Because the file does not clearly separate opening and closing prices, it is not used for CLV evaluation.
+
+The benchmark split is:
+
+- Train: 2012-2018
+- Validation: 2019
+- Test: 2021
+- Excluded from final benchmark: 2020, because it was a shortened COVID season
+
+Kaggle benchmark commands:
+
+```bash
+python src/collect_data.py --start-season 2012 --end-season 2021
+python src/elo.py
+python src/evaluate.py
+python src/build_features.py
+python src/standardize_kaggle_odds.py
+python src/train_model_market_split.py
+python src/calibrate_market_split.py
+python src/evaluate_kaggle_market.py
+python src/backtest_kaggle_market.py
+```
+
+Key caution: the calibrated model alone did not beat the Kaggle sportsbook benchmark on 2021 log loss. A validation-selected blend that is mostly sportsbook probability slightly improved 2021 log loss, but the backtest results are not stable enough to claim a robust sportsbook-beating edge.
+
 ## Data Needed To Compete Against Sportsbooks
 
 The current model is not enough to claim sportsbook-beating performance. Real odds are the primary missing benchmark. Until real opening and closing moneylines are merged, the project can evaluate modeling quality but cannot evaluate true market edge.

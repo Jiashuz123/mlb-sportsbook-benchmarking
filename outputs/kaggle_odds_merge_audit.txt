@@ -1,0 +1,51 @@
+Kaggle odds merge audit
+=======================
+
+Prediction rows: 22765
+Odds rows: 22152
+Matched prediction rows: 22152
+Prediction match rate: 0.9731
+Odds key match rate: 1.0000
+
+Match rate by season:
+season
+2012    0.983539
+2013    0.979432
+2014    0.976955
+2015    0.976122
+2016    0.988468
+2017    0.976132
+2018    0.972028
+2019    0.972828
+2020    0.918708
+2021    0.952244
+
+Unmatched odds rows: 0
+
+Sample unmatched prediction rows:
+ game_date  season  game_pk             home_team            away_team
+2012-04-21    2012   317938        Detroit Tigers        Texas Rangers
+2012-04-21    2012   317953        Detroit Tigers        Texas Rangers
+2012-04-23    2012   317966         New York Mets San Francisco Giants
+2012-04-23    2012   317977         New York Mets San Francisco Giants
+2012-04-25    2012   317973    Pittsburgh Pirates     Colorado Rockies
+2012-04-25    2012   317999    Pittsburgh Pirates     Colorado Rockies
+2012-05-07    2012   317795     Cleveland Indians    Chicago White Sox
+2012-05-07    2012   318162     Cleveland Indians    Chicago White Sox
+2012-05-10    2012   318198     Baltimore Orioles        Texas Rangers
+2012-05-10    2012   318204     Baltimore Orioles        Texas Rangers
+2012-05-28    2012   318457      Colorado Rockies       Houston Astros
+2012-05-28    2012   318472      Colorado Rockies       Houston Astros
+2012-06-24    2012   318785 Philadelphia Phillies       Tampa Bay Rays
+2012-06-24    2012   318815 Philadelphia Phillies       Tampa Bay Rays
+2012-06-30    2012   318039       Minnesota Twins   Kansas City Royals
+2012-06-30    2012   318895       Minnesota Twins   Kansas City Royals
+2012-07-07    2012   317964        Boston Red Sox     New York Yankees
+2012-07-07    2012   318998        Boston Red Sox     New York Yankees
+2012-07-21    2012   318501  Washington Nationals       Atlanta Braves
+2012-07-21    2012   319133  Washington Nationals       Atlanta Braves
+
+Sample unmatched odds rows:
+Empty DataFrame
+Columns: [game_date, home_team, away_team]
+Index: []

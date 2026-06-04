@@ -1,0 +1,28 @@
+Kaggle market backtest summary
+==============================
+
+Input: outputs/kaggle_predictions_with_market.csv
+Market probability: Kaggle no-vig market_home_prob from the single line column.
+Model probability: calibrated_model_prob.
+No Elo proxy and no synthetic odds are used.
+Note: This dataset does not identify opening versus closing lines, so this is not a CLV test.
+
+Best 2021 no-fee threshold by ROI:
+threshold=0.07, n_trades=748, ROI=0.0586, total_profit=43.81
+
+Total trade rows saved: 30510
+
+Results preview:
+ threshold      split fee_setting  n_games  n_trades  trade_rate  home_trades  away_trades  win_rate_on_trades  total_profit  average_profit_per_trade       ROI  average_abs_edge  max_drawdown  final_bankroll
+      0.01 validation      no_fee     2363      2109    0.892510         1030         1079            0.451873    -31.241559                 -0.014813 -0.014813          0.060552     57.824241       68.758441
+      0.01       test      no_fee     2313      2054    0.888024          908         1146            0.468841     73.973954                  0.036015  0.036015          0.062051     38.110537      173.973954
+      0.01 validation    fee_2pct     2363      2109    0.892510         1030         1079            0.451873    -53.736727                 -0.025480 -0.025480          0.060552     77.814570       46.263273
+      0.01       test    fee_2pct     2313      2054    0.888024          908         1146            0.468841     50.674475                  0.024671  0.024671          0.062051     42.522727      150.674475
+      0.02 validation      no_fee     2363      1803    0.763013          866          937            0.447587    -30.703240                 -0.017029 -0.017029          0.068311     67.549590       69.296760
+      0.02       test      no_fee     2313      1807    0.781236          801         1006            0.463199     67.163374                  0.037168  0.037168          0.068493     40.941535      167.163374
+      0.02 validation    fee_2pct     2363      1803    0.763013          866          937            0.447587    -50.009176                 -0.027737 -0.027737          0.068311     83.838598       49.990824
+      0.02       test    fee_2pct     2313      1807    0.781236          801         1006            0.463199     46.420106                  0.025689  0.025689          0.068493     47.615828      146.420106
+      0.03 validation      no_fee     2363      1542    0.652560          731          811            0.446174    -10.245214                 -0.006644 -0.006644          0.075659     43.763298       89.754786
+      0.03       test      no_fee     2313      1563    0.675746          680          883            0.454894     48.257072                  0.030875  0.030875          0.075309     46.724864      148.257072
+      0.03 validation    fee_2pct     2363      1542    0.652560          731          811            0.446174    -27.120309                 -0.017588 -0.017588          0.075659     54.701974       72.879691
+      0.03       test    fee_2pct     2313      1563    0.675746          680          883            0.454894     30.251930                  0.019355  0.019355          0.075309     53.030367      130.251930

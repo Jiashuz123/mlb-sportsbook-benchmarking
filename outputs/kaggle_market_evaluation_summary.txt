@@ -1,0 +1,26 @@
+Kaggle market evaluation summary
+================================
+
+Dataset: Kaggle MLB Vegas odds, single moneyline column treated as market_moneyline.
+Benchmark split: train 2012-2018, validation 2019, test 2021; 2020 excluded from final benchmark.
+Best blend alpha selected on 2019 validation: 0.95
+
+2021 test log loss:
+- Sportsbook market: 0.669462
+- Calibrated model: 0.675423
+- Blended model: 0.669280
+
+2021 calibrated model Brier Skill Score vs sportsbook: -0.012194
+2021 blended model Brier Skill Score vs sportsbook: 0.000352
+Did the model beat the sportsbook benchmark on 2021 log loss? Yes on log loss for at least one evaluated model; review Brier/ROI before claiming robust edge.
+
+Metrics:
+              model_name      split  accuracy  log_loss  brier_score  brier_skill_vs_0_50  brier_skill_vs_sportsbook  n_games
+       Sportsbook Market validation  0.599238  0.663780     0.235693             0.057227                   0.000000     2363
+        Calibrated Model validation  0.579348  0.672017     0.239625             0.041499                  -0.016683     2363
+                     Elo validation  0.584850  0.676931     0.241492             0.034034                  -0.024600     2363
+Blended Model alpha=0.95 validation  0.600931  0.663739     0.235666             0.057334                   0.000114     2363
+       Sportsbook Market       test  0.594466  0.669462     0.238376             0.046498                   0.000000     2313
+        Calibrated Model       test  0.576308  0.675423     0.241282             0.034870                  -0.012194     2313
+                     Elo       test  0.575443  0.679259     0.242941             0.028236                  -0.019152     2313
+Blended Model alpha=0.95       test  0.592737  0.669280     0.238292             0.046833                   0.000352     2313
