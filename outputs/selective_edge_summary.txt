@@ -1,0 +1,30 @@
+Selective edge backtest summary
+===============================
+
+Odds source: Kaggle MLB Vegas odds, using actual one-column moneylines for payouts.
+No synthetic odds, Elo proxy odds, or 2020 final claims are used.
+CLV is not evaluated because Kaggle has no verified opening/closing split.
+Plot status: skipped if matplotlib is unavailable in the active environment.
+
+Candidate rows: 44304
+Games represented: 22152
+Model probability source priority: enhanced_residual_prob, market_residual_prob, enhanced_blend_prob, blend_95_5_prob, calibrated_model_prob.
+
+Selected rules by fold:
+ fold     train  validation_year  test_year rule_type  ev_threshold  edge_threshold  max_edge_cap market_range side_filter  min_validation_bets                                                              selection_reason  validation_ROI  validation_n_bets  test_ROI  test_n_bets
+    1 2012-2016             2017       2018    no_bet           NaN             NaN           NaN         none        none                  NaN No validation rule had positive ROI, positive EV, and the required bet count.             NaN                  0       NaN            0
+    2 2012-2017             2018       2019    no_bet           NaN             NaN           NaN         none        none                  NaN No validation rule had positive ROI, positive EV, and the required bet count.             NaN                  0       NaN            0
+    3 2012-2018             2019       2021    no_bet           NaN             NaN           NaN         none        none                  NaN No validation rule had positive ROI, positive EV, and the required bet count.             NaN                  0       NaN            0
+
+Validation/test results:
+ fold                    split  n_bets  win_rate  ROI  total_profit  average_EV  average_edge  max_drawdown  roi_ci_low  roi_ci_high
+    1 validation_selected_rule       0       NaN  NaN           0.0         NaN           NaN           0.0         NaN          NaN
+    1                     test       0       NaN  NaN           0.0         NaN           NaN           0.0         NaN          NaN
+    2 validation_selected_rule       0       NaN  NaN           0.0         NaN           NaN           0.0         NaN          NaN
+    2                     test       0       NaN  NaN           0.0         NaN           NaN           0.0         NaN          NaN
+    3 validation_selected_rule       0       NaN  NaN           0.0         NaN           NaN           0.0         NaN          NaN
+    3                     test       0       NaN  NaN           0.0         NaN           NaN           0.0         NaN          NaN
+
+Average test ROI: unavailable
+Positive test ROI folds: 0 / 3
+Interpretation: No stable selective edge was found.

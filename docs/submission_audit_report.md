@@ -103,3 +103,7 @@ Retrosheet enhanced features:
 6. Show the enhanced Retrosheet feature summary.
 7. Explain why the final claim is conservative.
 8. Close with future work: verified opening/closing odds, CLV, richer baseball context, and a dashboard.
+
+## Selective Edge Merge Note
+
+Selective-edge branch merged. The selective betting experiment found no stable edge; all walk-forward folds selected `no_bet` under validation-only rules. This reinforces the final conclusion that no robust sportsbook-beating claim is supported.

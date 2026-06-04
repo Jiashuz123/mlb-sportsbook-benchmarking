@@ -1,0 +1,12 @@
+High-signal Retrosheet feature audit
+====================================
+
+Source: Retrosheet real pitcher and bullpen logs
+Shape: (22765, 128)
+Base feature rows: 22765
+Row count equals features_market_enhanced.csv: True
+Duplicate game_pk count: 0
+Missing values after filling: 0
+Same-game score columns present: None
+Rolling feature leakage validation: PASS - histories are updated only after current game features are written.
+Overall leakage validation status: PASS

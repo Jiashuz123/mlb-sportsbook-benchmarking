@@ -148,6 +148,32 @@ The enhanced model still did not beat sportsbook consistently:
 
 No enhanced-performance or sportsbook-beating claim is supported yet.
 
+### Selective Mispricing Detection
+
+The model does not need to beat sportsbook probability on every game to be useful. A narrower research question is whether it can identify a smaller subset of games where the offered sportsbook moneyline appears mispriced enough to have positive expected value after vig.
+
+The selective betting experiment uses real Kaggle moneylines as the offered price. It creates both home and away bet candidates, converts American odds to decimal odds, calculates breakeven probability, and estimates expected value from the model probability.
+
+Final selective-edge result: all three walk-forward folds selected `no_bet` because no rule satisfied the validation requirements for positive ROI, positive average EV, and minimum bet count. This means the evidence does not support a stable selective sportsbook edge. That negative result is useful because it avoids test-year cherry-picking.
+
+Important safeguards:
+
+- Betting rules are selected on validation years only.
+- Test years are used only once for evaluation.
+- 2020 is excluded from final claims.
+- Synthetic odds and Elo proxy odds are not used.
+- Kaggle has one verified moneyline column, so CLV is not evaluated.
+- No profitability claim is made unless multiple walk-forward folds are positive with enough bets and reasonable drawdown.
+
+Commands:
+
+```bash
+python src/build_high_signal_retrosheet_features.py
+python src/selective_edge_backtest.py
+```
+
+See [docs/selective_betting_strategy.md](docs/selective_betting_strategy.md) and [docs/advanced_data_roadmap.md](docs/advanced_data_roadmap.md).
+
 ## Final Conclusion
 
 The final project claim is: this repository provides a reproducible MLB sportsbook-benchmarking pipeline that predicts and calibrates pre-game win probabilities, compares them against real sportsbook moneyline probabilities, and honestly tests whether the model adds value beyond the market. The current evidence does not support a robust sportsbook-beating claim.
@@ -270,6 +296,8 @@ See [docs/reproducibility_checklist.md](docs/reproducibility_checklist.md).
 - [Reproducibility Checklist](docs/reproducibility_checklist.md)
 - [Kaggle Benchmark Results](docs/kaggle_benchmark_results.md)
 - [Sportsbook-Beating Plan](docs/sportsbook_beating_plan.md)
+- [Selective Betting Strategy](docs/selective_betting_strategy.md)
+- [Advanced Data Roadmap](docs/advanced_data_roadmap.md)
 - [AI Usage Disclosure](docs/ai_usage_disclosure.md)
 
 ## AI Usage Disclosure

@@ -1,0 +1,7 @@
+fold,split,n_games,n_bets,bet_rate,win_rate,ROI,total_profit,average_profit_per_bet,average_EV,average_edge,average_decimal_odds,max_drawdown,profit_by_side,profit_by_month,profit_by_market_probability_bucket,profit_by_edge_bucket,sportsbook_breakeven_probability_average,model_probability_average,actual_win_rate,roi_ci_low,roi_ci_high,win_rate_z_vs_breakeven,rule_type,ev_threshold,edge_threshold,max_edge_cap,market_range,side_filter,min_validation_bets,selection_reason
+1,validation_selected_rule,2372,0,0.0,,,0.0,,,,,0.0,,,,,,,,,,,no_bet,,,,none,none,,"No validation rule had positive ROI, positive EV, and the required bet count."
+1,test,2363,0,0.0,,,0.0,,,,,0.0,,,,,,,,,,,no_bet,,,,none,none,,"No validation rule had positive ROI, positive EV, and the required bet count."
+2,validation_selected_rule,2363,0,0.0,,,0.0,,,,,0.0,,,,,,,,,,,no_bet,,,,none,none,,"No validation rule had positive ROI, positive EV, and the required bet count."
+2,test,2363,0,0.0,,,0.0,,,,,0.0,,,,,,,,,,,no_bet,,,,none,none,,"No validation rule had positive ROI, positive EV, and the required bet count."
+3,validation_selected_rule,2363,0,0.0,,,0.0,,,,,0.0,,,,,,,,,,,no_bet,,,,none,none,,"No validation rule had positive ROI, positive EV, and the required bet count."
+3,test,2313,0,0.0,,,0.0,,,,,0.0,,,,,,,,,,,no_bet,,,,none,none,,"No validation rule had positive ROI, positive EV, and the required bet count."

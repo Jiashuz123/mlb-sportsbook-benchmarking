@@ -86,6 +86,10 @@ Enhanced Retrosheet feature results:
 - Enhanced sportsbook blend beat sportsbook on `0 / 3` folds.
 - Enhanced standalone model beat sportsbook on `0 / 3` folds.
 
+## Selective Mispricing Experiment
+
+A final experiment tested whether the model could identify only a subset of high-confidence sportsbook mispricings. The backtest generated home and away betting candidates using actual Kaggle moneylines, breakeven probability, model edge, and expected value. Rules were selected on validation years only and then applied unchanged to test years. In all three folds, no rule satisfied the validation requirements for positive ROI, positive average EV, and minimum bet count, so the selected action was `no_bet`. This means no stable selective betting edge was found.
+
 Conclusion: the current model does not support a robust sportsbook-beating claim. The value of the project is the reproducible benchmark pipeline, the real market comparison, and the honest failure analysis showing how difficult it is to improve on sportsbook probabilities.
 
 ## Communication & Presentation

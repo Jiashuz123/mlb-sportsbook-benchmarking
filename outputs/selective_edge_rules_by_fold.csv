@@ -1,0 +1,4 @@
+fold,train,validation_year,test_year,rule_type,ev_threshold,edge_threshold,max_edge_cap,market_range,side_filter,min_validation_bets,selection_reason,validation_ROI,validation_n_bets,test_ROI,test_n_bets
+1,2012-2016,2017,2018,no_bet,,,,none,none,,"No validation rule had positive ROI, positive EV, and the required bet count.",,0,,0
+2,2012-2017,2018,2019,no_bet,,,,none,none,,"No validation rule had positive ROI, positive EV, and the required bet count.",,0,,0
+3,2012-2018,2019,2021,no_bet,,,,none,none,,"No validation rule had positive ROI, positive EV, and the required bet count.",,0,,0
