@@ -1,0 +1,24 @@
+Market edge diagnostics summary
+===============================
+
+Diagnostics use 2021 test games with real Kaggle market probabilities.
+Positive model_log_loss_minus_market means the standalone model hurt versus sportsbook.
+Negative model_log_loss_minus_market means the standalone model helped versus sportsbook.
+
+Top 5 groups where model helped:
+group_type          group_value  n_games  market_log_loss  model_log_loss  blend_log_loss  brier_skill_vs_market  actual_home_win_rate  average_model_probability  average_market_probability  model_log_loss_minus_market  blend_log_loss_minus_market
+ home_team       Atlanta Braves       74         0.698143        0.675111        0.696469               0.044201              0.554054                   0.551441                    0.575575                    -0.023032                    -0.001674
+ home_team     New York Yankees       75         0.697955        0.679073        0.696293               0.036024              0.560000                   0.564056                    0.611639                    -0.018882                    -0.001662
+ home_team     Seattle Mariners       81         0.732608        0.715191        0.731101               0.032737              0.567901                   0.541935                    0.492018                    -0.017416                    -0.001507
+ home_team    Baltimore Orioles       75         0.655450        0.645192        0.654513               0.019371              0.346667                   0.412984                    0.414436                    -0.010258                    -0.000937
+ home_team Arizona Diamondbacks       81         0.665472        0.657133        0.664481               0.015572              0.395062                   0.411676                    0.439391                    -0.008339                    -0.000991
+
+Top 5 groups where model hurt:
+ group_type          group_value  n_games  market_log_loss  model_log_loss  blend_log_loss  brier_skill_vs_market  actual_home_win_rate  average_model_probability  average_market_probability  model_log_loss_minus_market  blend_log_loss_minus_market
+edge_bucket    greater_than_0.10      138         0.665463        0.710359        0.666031              -0.092883              0.391304                   0.545872                    0.417517                     0.044895                     0.000568
+  home_team       Houston Astros       81         0.674896        0.710213        0.676195              -0.071188              0.629630                   0.572172                    0.614396                     0.035317                     0.001299
+  home_team Washington Nationals       71         0.642786        0.671248        0.643811              -0.062400              0.450704                   0.492833                    0.501023                     0.028462                     0.001025
+  home_team  Los Angeles Dodgers       81         0.580842        0.606503        0.581680              -0.059263              0.716049                   0.624380                    0.662717                     0.025661                     0.000838
+  home_team         Chicago Cubs       73         0.644659        0.669384        0.645561              -0.053468              0.493151                   0.503729                    0.512616                     0.024725                     0.000902
+
+Conclusion: diagnostics are descriptive only and do not support a robust sportsbook-beating claim by themselves.

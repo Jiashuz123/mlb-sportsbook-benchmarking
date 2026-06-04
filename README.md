@@ -283,6 +283,22 @@ Key caution: the calibrated model alone did not beat the Kaggle sportsbook bench
 
 See `docs/kaggle_benchmark_results.md` for the benchmark summary and caveats.
 
+## Sportsbook Benchmark Stability
+
+The one-year 2021 Kaggle result is not enough to claim a sportsbook edge. The project now uses walk-forward testing to check whether any marginal improvement over sportsbook probabilities is stable across multiple historical folds.
+
+The current focus is not raw winner prediction accuracy. It is whether the model can improve a market-implied probability that is already strong. That means the key measures are log loss, Brier score, Brier Skill Score versus sportsbook, calibration, and whether any strategy result survives across validation and test years.
+
+No robust market-beating claim should be made unless multiple walk-forward folds support it. The stability scripts are:
+
+Current walk-forward results do not support a robust sportsbook edge.
+
+```bash
+python src/walk_forward_market_eval.py
+python src/market_edge_diagnostics.py
+python src/backtest_stability.py
+```
+
 ## Data Needed To Compete Against Sportsbooks
 
 The current model is not enough to claim sportsbook-beating performance. Real odds are the primary missing benchmark. Until real opening and closing moneylines are merged, the project can evaluate modeling quality but cannot evaluate true market edge.

@@ -1,0 +1,28 @@
+Backtest stability summary
+==========================
+
+Years checked: 2017, 2018, 2019, 2021
+2020 is excluded from this stability check because it was the shortened COVID season.
+No threshold is selected using the 2021 test year; all thresholds are shown year by year.
+
+ROI by threshold/year:
+year           2017      2018      2019      2021
+threshold                                        
+0.01       0.002420  0.033973 -0.014813  0.036015
+0.02       0.000522  0.035996 -0.017029  0.037168
+0.03       0.002448  0.037926 -0.006644  0.030875
+0.05      -0.056051  0.069157  0.012051  0.027211
+0.07      -0.041544  0.091543  0.016013  0.058572
+0.10      -0.084036  0.159127 -0.019970  0.028490
+
+Positive ROI year count by threshold:
+threshold
+0.01    3
+0.02    3
+0.03    3
+0.05    3
+0.07    3
+0.10    2
+
+Most positive years for any threshold: threshold 0.01 with 3 / 4 positive years.
+Conclusion: No threshold was positive across every checked year; ROI is not stable enough for a robust edge claim.
