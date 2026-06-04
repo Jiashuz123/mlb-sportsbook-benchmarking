@@ -3,3 +3,4 @@ __pycache__/
 .venv/
 .codex_deps/
 *.pyc
+data/raw/odds/oddsData.csv.zip

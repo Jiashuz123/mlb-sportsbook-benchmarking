@@ -1,0 +1,41 @@
+Market residual experiment summary
+==================================
+
+Input: Kaggle predictions with market odds plus leakage-safe 2012-2021 features.
+Split: train 2012-2018, validation 2019, test 2021; 2020 excluded from final benchmark.
+No 2021 labels were used for training, calibration, blend fitting, or model selection.
+
+Feature count: 22
+Selected full logistic L2 penalty: 1.0
+Selected residual params: {'max_adjustment': 0.2, 'l2_penalty': 1.0, 'validation_log_loss': 0.6635936206600752}
+
+Validation metrics:
+                 model_name      split  accuracy  log_loss  brier_score  brier_skill_vs_sportsbook  n_games
+     Bounded Residual Model validation  0.607702  0.663594     0.235621                   0.000306     2363
+                 95/5 Blend validation  0.600931  0.663739     0.235666                   0.000114     2363
+          Sportsbook Market validation  0.599238  0.663780     0.235693                   0.000000     2363
+    Market Logit + Features validation  0.606433  0.663813     0.235731                  -0.000162     2363
+Standalone Calibrated Model validation  0.579348  0.672017     0.239625                  -0.016683     2363
+
+2021 test metrics:
+                 model_name split  accuracy  log_loss  brier_score  brier_skill_vs_sportsbook  n_games
+                 95/5 Blend  test  0.592737  0.669280     0.238292                   0.000352     2313
+          Sportsbook Market  test  0.594466  0.669462     0.238376                   0.000000     2313
+     Bounded Residual Model  test  0.594898  0.669610     0.238447                  -0.000300     2313
+    Market Logit + Features  test  0.586684  0.669991     0.238623                  -0.001039     2313
+Standalone Calibrated Model  test  0.576308  0.675423     0.241282                  -0.012194     2313
+
+2021 residual calibration table:
+probability_bucket  n_games  avg_predicted_probability  actual_home_win_rate
+     (-0.001, 0.1]        0                        NaN                   NaN
+        (0.1, 0.2]        0                        NaN                   NaN
+        (0.2, 0.3]        8                   0.282421              0.500000
+        (0.3, 0.4]      259                   0.365260              0.378378
+        (0.4, 0.5]      592                   0.452988              0.445946
+        (0.5, 0.6]      773                   0.549520              0.574386
+        (0.6, 0.7]      561                   0.641720              0.627451
+        (0.7, 0.8]      120                   0.726584              0.725000
+        (0.8, 0.9]        0                        NaN                   NaN
+        (0.9, 1.0]        0                        NaN                   NaN
+
+Conclusion: Do not claim market-beating performance: the bounded residual model did not beat the sportsbook on both validation and test.

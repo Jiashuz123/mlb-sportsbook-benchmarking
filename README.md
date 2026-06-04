@@ -256,6 +256,8 @@ Princeton odds data was preferred because it is documented as including opening 
 
 The Kaggle file covers MLB odds from 2012-2021 and uses one row per team. The `line` column is treated as a single market moneyline. Because the file does not clearly separate opening and closing prices, it is not used for CLV evaluation.
 
+The raw Kaggle zip is not committed to this repository because it is a third-party dataset. Download `oddsData.csv.zip` from Kaggle and place it manually at `data/raw/odds/oddsData.csv.zip` before running the Kaggle benchmark pipeline.
+
 The benchmark split is:
 
 - Train: 2012-2018
@@ -278,6 +280,8 @@ python src/backtest_kaggle_market.py
 ```
 
 Key caution: the calibrated model alone did not beat the Kaggle sportsbook benchmark on 2021 log loss. A validation-selected blend that is mostly sportsbook probability slightly improved 2021 log loss, but the backtest results are not stable enough to claim a robust sportsbook-beating edge.
+
+See `docs/kaggle_benchmark_results.md` for the benchmark summary and caveats.
 
 ## Data Needed To Compete Against Sportsbooks
 
