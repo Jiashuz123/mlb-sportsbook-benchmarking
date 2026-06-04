@@ -1,11 +1,9 @@
 Real pitcher feature audit
 ==========================
 
-Source status: placeholder
-Shape: (22765, 32)
+Source status: real_logs
+Shape: (22765, 30)
 Rows match games file: True
 Duplicate game_pk count: 0
 Missing values after filling: 0
 Leakage validation: PASS - histories are read before current-game updates.
-WARNING: Using neutral placeholder pitcher features.
-Performance improvement cannot be tested until real pitcher logs are added.

@@ -1,0 +1,40 @@
+Retrosheet log build audit
+==========================
+
+Raw pitching rows after 2012-2021 regular/value filter: 190636
+Pitcher game log rows: 190317
+Bullpen team-game log rows: 45452
+
+Team mapping validation:
+Unmapped team/opponent codes after filtering: None
+
+Merge validation against benchmark games:
+Benchmark games: 22765
+Expected team-game rows: 45530
+Retrosheet team-game rows matched: 45452
+Match rate: 0.9983
+
+Sample unmatched Retrosheet team-game rows:
+ game_date                 team             opponent home_away          gid
+2013-07-23      Cincinnati Reds San Francisco Giants      away SFN201307232
+2013-07-23 San Francisco Giants      Cincinnati Reds      home SFN201307232
+2015-05-01    Baltimore Orioles       Tampa Bay Rays      away TBA201505010
+2015-05-01       Tampa Bay Rays    Baltimore Orioles      home TBA201505010
+2015-05-02    Baltimore Orioles       Tampa Bay Rays      away TBA201505020
+2015-05-02       Tampa Bay Rays    Baltimore Orioles      home TBA201505020
+2015-05-03    Baltimore Orioles       Tampa Bay Rays      away TBA201505030
+2015-05-03       Tampa Bay Rays    Baltimore Orioles      home TBA201505030
+2017-09-15        Miami Marlins    Milwaukee Brewers      away MIL201709150
+2017-09-15    Milwaukee Brewers        Miami Marlins      home MIL201709150
+2017-09-16        Miami Marlins    Milwaukee Brewers      away MIL201709160
+2017-09-16    Milwaukee Brewers        Miami Marlins      home MIL201709160
+2017-09-17        Miami Marlins    Milwaukee Brewers      away MIL201709170
+2017-09-17    Milwaukee Brewers        Miami Marlins      home MIL201709170
+2020-07-29    Toronto Blue Jays Washington Nationals      away WAS202007290
+2020-07-29 Washington Nationals    Toronto Blue Jays      home WAS202007290
+2020-07-30    Toronto Blue Jays Washington Nationals      away WAS202007300
+2020-07-30 Washington Nationals    Toronto Blue Jays      home WAS202007300
+2020-08-05    Baltimore Orioles        Miami Marlins      home BAL202008052
+2020-08-05        Miami Marlins    Baltimore Orioles      away BAL202008052
+
+Extra innings were parsed from gameinfo.csv.

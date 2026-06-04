@@ -31,9 +31,9 @@ def neutral_features(side: str, missing_flag: int = 1) -> dict:
         f"{side}_bullpen_innings_last_1": 0.0,
         f"{side}_bullpen_innings_last_3": 0.0,
         f"{side}_bullpen_innings_last_7": 0.0,
-        f"{side}_bullpen_pitches_last_1": 0.0,
-        f"{side}_bullpen_pitches_last_3": 0.0,
-        f"{side}_bullpen_pitches_last_7": 0.0,
+        f"{side}_bullpen_batters_faced_last_1": 0.0,
+        f"{side}_bullpen_batters_faced_last_3": 0.0,
+        f"{side}_bullpen_batters_faced_last_7": 0.0,
         f"{side}_relievers_used_last_1": 0.0,
         f"{side}_relievers_used_last_3": 0.0,
         f"{side}_relievers_used_last_7": 0.0,
@@ -51,9 +51,9 @@ def history_features(side: str, history: list[dict]) -> dict:
             f"{side}_bullpen_innings_last_1": sum_last_games(history, 1, "bullpen_innings"),
             f"{side}_bullpen_innings_last_3": sum_last_games(history, 3, "bullpen_innings"),
             f"{side}_bullpen_innings_last_7": sum_last_games(history, 7, "bullpen_innings"),
-            f"{side}_bullpen_pitches_last_1": sum_last_games(history, 1, "bullpen_pitches"),
-            f"{side}_bullpen_pitches_last_3": sum_last_games(history, 3, "bullpen_pitches"),
-            f"{side}_bullpen_pitches_last_7": sum_last_games(history, 7, "bullpen_pitches"),
+            f"{side}_bullpen_batters_faced_last_1": sum_last_games(history, 1, "bullpen_batters_faced"),
+            f"{side}_bullpen_batters_faced_last_3": sum_last_games(history, 3, "bullpen_batters_faced"),
+            f"{side}_bullpen_batters_faced_last_7": sum_last_games(history, 7, "bullpen_batters_faced"),
             f"{side}_relievers_used_last_1": sum_last_games(history, 1, "relievers_used"),
             f"{side}_relievers_used_last_3": sum_last_games(history, 3, "relievers_used"),
             f"{side}_relievers_used_last_7": sum_last_games(history, 7, "relievers_used"),
@@ -82,7 +82,7 @@ def load_bullpen_logs() -> pd.DataFrame:
         "game_pk",
         "team",
         "bullpen_innings",
-        "bullpen_pitches",
+        "bullpen_batters_faced",
         "relievers_used",
         "extra_innings_game",
     }
@@ -98,7 +98,7 @@ def load_bullpen_logs() -> pd.DataFrame:
 
     for column in [
         "bullpen_innings",
-        "bullpen_pitches",
+        "bullpen_batters_faced",
         "relievers_used",
         "starter_short_outing",
         "extra_innings_game",
@@ -140,7 +140,7 @@ def build_features() -> tuple[pd.DataFrame, str]:
             histories[team].append(
                 {
                     "bullpen_innings": float(log_row.bullpen_innings),
-                    "bullpen_pitches": float(log_row.bullpen_pitches),
+                    "bullpen_batters_faced": float(log_row.bullpen_batters_faced),
                     "relievers_used": float(log_row.relievers_used),
                     "starter_short_outing": float(log_row.starter_short_outing),
                     "extra_innings_game": float(log_row.extra_innings_game),

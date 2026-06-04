@@ -1,11 +1,9 @@
 Real bullpen feature audit
 ==========================
 
-Source status: placeholder
+Source status: real_logs
 Shape: (22765, 32)
 Rows match games file: True
 Duplicate game_pk count: 0
 Missing values after filling: 0
 Leakage validation: PASS - histories are read before current-game updates.
-WARNING: Using neutral placeholder bullpen features.
-Performance improvement cannot be tested until real bullpen logs are added.

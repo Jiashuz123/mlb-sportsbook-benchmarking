@@ -21,7 +21,11 @@ def date_range_text(frame: pd.DataFrame) -> str:
     """Return a date range for the first date-like column found."""
     for column in ["game_date", "date", "Date", "GAME_DT"]:
         if column in frame.columns:
-            dates = pd.to_datetime(frame[column], errors="coerce")
+            values = frame[column]
+            if pd.api.types.is_numeric_dtype(values):
+                dates = pd.to_datetime(values.astype("Int64").astype(str), format="%Y%m%d", errors="coerce")
+            else:
+                dates = pd.to_datetime(values, errors="coerce")
             if dates.notna().any():
                 return f"{dates.min().date()} to {dates.max().date()}"
     return "No date-like column found."

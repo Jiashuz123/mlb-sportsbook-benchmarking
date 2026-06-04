@@ -24,7 +24,6 @@ NEUTRAL = {
     "k_per_9": 8.0,
     "bb_per_9": 3.0,
     "hr_per_9": 1.1,
-    "pitch_count": 85.0,
     "runs_allowed_3": 3.0,
     "k_minus_bb_5": 3.0,
 }
@@ -57,7 +56,6 @@ def neutral_features(side: str, missing_flag: int = 1) -> dict:
         f"{side}_starter_rolling_k_per_9_5": NEUTRAL["k_per_9"],
         f"{side}_starter_rolling_bb_per_9_5": NEUTRAL["bb_per_9"],
         f"{side}_starter_rolling_hr_per_9_5": NEUTRAL["hr_per_9"],
-        f"{side}_starter_avg_pitch_count_5": NEUTRAL["pitch_count"],
         f"{side}_starter_recent_form_runs_allowed_3": NEUTRAL["runs_allowed_3"],
         f"{side}_starter_recent_form_k_minus_bb_5": NEUTRAL["k_minus_bb_5"],
     }
@@ -87,7 +85,7 @@ def load_pitcher_logs() -> pd.DataFrame:
         "walks",
         "hits_allowed",
         "home_runs_allowed",
-        "pitches_thrown",
+        "batters_faced",
     }
     missing = required - set(logs.columns)
     if missing:
@@ -101,7 +99,7 @@ def load_pitcher_logs() -> pd.DataFrame:
         "walks",
         "hits_allowed",
         "home_runs_allowed",
-        "pitches_thrown",
+        "batters_faced",
     ]:
         logs[column] = pd.to_numeric(logs[column], errors="coerce").fillna(0)
     return logs.sort_values(["game_date", "game_pk"]).reset_index(drop=True)
@@ -136,10 +134,6 @@ def history_features(side: str, pitcher_name: str, history: list[dict], current_
             f"{side}_starter_rolling_k_per_9_5": safe_rate(strikeouts * 9, innings, NEUTRAL["k_per_9"]),
             f"{side}_starter_rolling_bb_per_9_5": safe_rate(walks * 9, innings, NEUTRAL["bb_per_9"]),
             f"{side}_starter_rolling_hr_per_9_5": safe_rate(home_runs_allowed * 9, innings, NEUTRAL["hr_per_9"]),
-            f"{side}_starter_avg_pitch_count_5": mean(
-                [row["pitches_thrown"] for row in recent_5],
-                NEUTRAL["pitch_count"],
-            ),
             f"{side}_starter_recent_form_runs_allowed_3": runs_allowed_3,
             f"{side}_starter_recent_form_k_minus_bb_5": mean(
                 [row["strikeouts"] - row["walks"] for row in recent_5],
@@ -201,7 +195,7 @@ def build_features() -> tuple[pd.DataFrame, str]:
                     "walks": float(log_row.walks),
                     "hits_allowed": float(log_row.hits_allowed),
                     "home_runs_allowed": float(log_row.home_runs_allowed),
-                    "pitches_thrown": float(log_row.pitches_thrown),
+                    "batters_faced": float(log_row.batters_faced),
                 }
             )
     return pd.DataFrame(rows), source_status

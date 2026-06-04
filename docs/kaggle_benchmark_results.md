@@ -45,6 +45,6 @@ The standalone model did not beat the sportsbook. A sportsbook-heavy blended mod
 
 The walk-forward stability pass showed that the current model does not stably beat sportsbook probabilities. The next improvement path is to add real starting pitcher and bullpen fatigue features.
 
-As of the current run, real Retrosheet-style pitcher and bullpen logs are not available in the repository. The enhanced feature pipeline creates structurally valid placeholder features, but those placeholders cannot be used to claim improved predictive performance.
+Retrosheet-style pitcher and bullpen logs were parsed into processed starter and bullpen usage tables when the raw files were made available locally. Raw Retrosheet CSV files are not committed to the repository.
 
-No sportsbook-beating claim should be made unless real pitcher/bullpen logs are added and the enhanced model beats sportsbook probabilities across multiple walk-forward folds.
+The first real-log enhanced benchmark still did not beat sportsbook probabilities consistently across walk-forward folds. No sportsbook-beating claim should be made unless future enhanced models beat sportsbook probabilities across multiple folds.

@@ -6,38 +6,824 @@ Retrosheet data inspection
 
 File: data\raw\retrosheet\pitching.csv
 --------------------------------------
-Status: MISSING
-Instruction: place this file at the path above if available.
+Status: FOUND
+Shape: (1269889, 42)
+
+Columns:
+gid
+id
+team
+p_seq
+stattype
+p_ipouts
+p_noout
+p_bfp
+p_h
+p_d
+p_t
+p_hr
+p_r
+p_er
+p_w
+p_iw
+p_k
+p_hbp
+p_wp
+p_bk
+p_sh
+p_sf
+p_sb
+p_cs
+p_pb
+wp
+lp
+save
+p_gs
+p_gf
+p_cg
+date
+number
+site
+vishome
+opp
+win
+loss
+tie
+gametype
+box
+pbp
+
+Dtypes:
+gid             str
+id              str
+team            str
+p_seq       float64
+stattype        str
+p_ipouts    float64
+p_noout     float64
+p_bfp       float64
+p_h         float64
+p_d         float64
+p_t         float64
+p_hr        float64
+p_r         float64
+p_er        float64
+p_w         float64
+p_iw        float64
+p_k         float64
+p_hbp       float64
+p_wp        float64
+p_bk        float64
+p_sh        float64
+p_sf        float64
+p_sb        float64
+p_cs        float64
+p_pb        float64
+wp          float64
+lp          float64
+save        float64
+p_gs        float64
+p_gf        float64
+p_cg        float64
+date          int64
+number      float64
+site            str
+vishome         str
+opp             str
+win           int64
+loss          int64
+tie           int64
+gametype        str
+box             str
+pbp             str
+
+First 10 rows:
+         gid       id team  p_seq stattype  p_ipouts  p_noout  p_bfp  p_h  p_d  p_t  p_hr  p_r  p_er  p_w  p_iw  p_k  p_hbp  p_wp  p_bk  p_sh  p_sf  p_sb  p_cs  p_pb  wp  lp  save  p_gs  p_gf  p_cg     date  number  site vishome opp  win  loss  tie gametype box pbp
+CIN189804150 younc102  CL4    1.0    value      27.0      0.0   34.0  7.0  0.0  1.0   0.0  3.0   1.0  1.0   0.0  2.0    1.0   0.0   0.0   1.0   0.0   NaN   NaN   NaN NaN 1.0   NaN   1.0   NaN   1.0 18980415     0.0 CIN05       v CIN    0     1    0  regular   y NaN
+CIN189804150 younc102  CL4    1.0 official      27.0      NaN   34.0  7.0  NaN  NaN   0.0  3.0   NaN  1.0   NaN  2.0    NaN   NaN   NaN   NaN   NaN   NaN   NaN   NaN NaN NaN   NaN   NaN   NaN   NaN 18980415     0.0 CIN05       v CIN    0     1    0  regular   y NaN
+CIN189804150 breit101  CIN    1.0    value      27.0      0.0   34.0  5.0  2.0  1.0   0.0  2.0   2.0  4.0   0.0  2.0    0.0   0.0   0.0   1.0   0.0   NaN   NaN   NaN 1.0 NaN   NaN   1.0   NaN   1.0 18980415     0.0 CIN05       h CL4    1     0    0  regular   y NaN
+LS3189804150 killf101  PIT    1.0    value      27.0      0.0   42.0 13.0  0.0  1.0   0.0 10.0   8.0  3.0   0.0  1.0    0.0   1.0   0.0   2.0   0.0   NaN   NaN   NaN NaN 1.0   NaN   1.0   NaN   1.0 18980415     0.0 LOU03       v LS3    0     1    0  regular   y NaN
+LS3189804150 cunnb103  LS3    1.0    value      27.0      0.0   38.0 15.0  1.0  1.0   1.0  3.0   2.0  1.0   0.0  0.0    0.0   0.0   0.0   1.0   0.0   NaN   NaN   NaN 1.0 NaN   NaN   1.0   NaN   1.0 18980415     0.0 LOU03       h PIT    1     0    0  regular   y NaN
+SLN189804150 grifc101  CHN    1.0    value      27.0      0.0   30.0  4.0  0.0  0.0   0.0  1.0   1.0  1.0   0.0  6.0    0.0   0.0   0.0   0.0   0.0   NaN   NaN   NaN 1.0 NaN   NaN   1.0   NaN   1.0 18980415     0.0 STL05       v SLN    1     0    0  regular   y NaN
+SLN189804150 taylj102  SLN    1.0    value      27.0      0.0   35.0  7.0  1.0  2.0   0.0  2.0   1.0  1.0   0.0  1.0    0.0   0.0   0.0   1.0   0.0   NaN   NaN   NaN NaN 1.0   NaN   1.0   NaN   1.0 18980415     0.0 STL05       h CHN    0     1    0  regular   y NaN
+BLN189804160 weyhg101  WSN    1.0    value      24.0      0.0   40.0 17.0  2.0  0.0   0.0  8.0   8.0  1.0   0.0  4.0    0.0   0.0   0.0   0.0   0.0   NaN   NaN   NaN NaN 1.0   NaN   1.0   NaN   1.0 18980416     0.0 BAL07       v BLN    0     1    0  regular   y NaN
+BLN189804160 mcjad101  BLN    1.0    value      27.0      0.0   41.0  7.0  2.0  0.0   0.0  3.0   1.0  3.0   0.0  9.0    1.0   1.0   0.0   0.0   0.0   NaN   NaN   NaN 1.0 NaN   NaN   1.0   NaN   1.0 18980416     0.0 BAL07       h WSN    1     0    0  regular   y NaN
+CIN189804160 powej105  CL4    1.0    value      27.0      0.0   34.0  6.0  0.0  0.0   0.0  1.0   0.0  3.0   0.0  1.0    0.0   0.0   0.0   1.0   0.0   NaN   NaN   NaN 1.0 NaN   NaN   1.0   NaN   1.0 18980416     0.0 CIN05       v CIN    1     0    0  regular   y NaN
+
+Missing values:
+gid               0
+id                0
+team              0
+p_seq           232
+stattype          0
+p_ipouts       3003
+p_noout       73433
+p_bfp         12578
+p_h            5476
+p_d           52335
+p_t           51977
+p_hr           8184
+p_r            3475
+p_er          34649
+p_w            8878
+p_iw          67917
+p_k           10512
+p_hbp         11303
+p_wp          11960
+p_bk          12134
+p_sh          27243
+p_sf          68009
+p_sb          78492
+p_cs          79272
+p_pb          78711
+wp          1046948
+lp          1047202
+save        1191178
+p_gs         821765
+p_gf         939052
+p_cg        1152559
+date              0
+number        25725
+site              0
+vishome           0
+opp               0
+win               0
+loss              0
+tie               0
+gametype          0
+box            8846
+pbp           51343
+
+Date range: 1898-04-15 to 2025-11-01
 
 
 File: data\raw\retrosheet\teamstats.csv
 ---------------------------------------
-Status: MISSING
-Instruction: place this file at the path above if available.
+Status: FOUND
+Shape: (501799, 111)
+
+Columns:
+gid
+team
+inn1
+inn2
+inn3
+inn4
+inn5
+inn6
+inn7
+inn8
+inn9
+inn10
+inn11
+inn12
+inn13
+inn14
+inn15
+inn16
+inn17
+inn18
+inn19
+inn20
+inn21
+inn22
+inn23
+inn24
+inn25
+inn26
+inn27
+inn28
+lob
+mgr
+stattype
+b_pa
+b_ab
+b_r
+b_h
+b_d
+b_t
+b_hr
+b_rbi
+b_sh
+b_sf
+b_hbp
+b_w
+b_iw
+b_k
+b_sb
+b_cs
+b_gdp
+b_xi
+b_roe
+p_ipouts
+p_noout
+p_bfp
+p_h
+p_d
+p_t
+p_hr
+p_r
+p_er
+p_w
+p_iw
+p_k
+p_hbp
+p_wp
+p_bk
+p_sh
+p_sf
+p_sb
+p_cs
+p_pb
+d_po
+d_a
+d_e
+d_dp
+d_tp
+d_pb
+d_wp
+d_sb
+d_cs
+start_l1
+start_l2
+start_l3
+start_l4
+start_l5
+start_l6
+start_l7
+start_l8
+start_l9
+start_f1
+start_f2
+start_f3
+start_f4
+start_f5
+start_f6
+start_f7
+start_f8
+start_f9
+start_f10
+date
+number
+site
+vishome
+opp
+win
+loss
+tie
+gametype
+box
+pbp
+
+Dtypes:
+gid              str
+team             str
+inn1          object
+inn2          object
+inn3          object
+inn4          object
+inn5          object
+inn6          object
+inn7          object
+inn8          object
+inn9          object
+inn10        float64
+inn11        float64
+inn12        float64
+inn13        float64
+inn14        float64
+inn15        float64
+inn16        float64
+inn17        float64
+inn18        float64
+inn19        float64
+inn20        float64
+inn21        float64
+inn22        float64
+inn23        float64
+inn24        float64
+inn25        float64
+inn26        float64
+inn27        float64
+inn28        float64
+lob          float64
+mgr              str
+stattype         str
+b_pa         float64
+b_ab         float64
+b_r          float64
+b_h          float64
+b_d          float64
+b_t          float64
+b_hr         float64
+b_rbi        float64
+b_sh         float64
+b_sf         float64
+b_hbp        float64
+b_w           object
+b_iw         float64
+b_k           object
+b_sb         float64
+b_cs         float64
+b_gdp        float64
+b_xi         float64
+b_roe        float64
+p_ipouts     float64
+p_noout      float64
+p_bfp        float64
+p_h          float64
+p_d          float64
+p_t          float64
+p_hr         float64
+p_r          float64
+p_er         float64
+p_w           object
+p_iw         float64
+p_k           object
+p_hbp        float64
+p_wp         float64
+p_bk         float64
+p_sh         float64
+p_sf         float64
+p_sb         float64
+p_cs         float64
+p_pb         float64
+d_po         float64
+d_a          float64
+d_e          float64
+d_dp         float64
+d_tp         float64
+d_pb         float64
+d_wp         float64
+d_sb         float64
+d_cs         float64
+start_l1         str
+start_l2         str
+start_l3         str
+start_l4         str
+start_l5         str
+start_l6         str
+start_l7         str
+start_l8         str
+start_l9         str
+start_f1         str
+start_f2         str
+start_f3         str
+start_f4         str
+start_f5         str
+start_f6         str
+start_f7         str
+start_f8         str
+start_f9         str
+start_f10        str
+date           int64
+number       float64
+site             str
+vishome          str
+opp              str
+win            int64
+loss           int64
+tie            int64
+gametype         str
+box              str
+pbp              str
+
+First 10 rows:
+         gid team inn1 inn2 inn3 inn4 inn5 inn6 inn7 inn8 inn9  inn10  inn11  inn12  inn13  inn14  inn15  inn16  inn17  inn18  inn19  inn20  inn21  inn22  inn23  inn24  inn25  inn26  inn27  inn28  lob      mgr stattype  b_pa  b_ab  b_r  b_h  b_d  b_t  b_hr  b_rbi  b_sh  b_sf  b_hbp  b_w  b_iw  b_k  b_sb  b_cs  b_gdp  b_xi  b_roe  p_ipouts  p_noout  p_bfp  p_h  p_d  p_t  p_hr  p_r  p_er  p_w  p_iw  p_k  p_hbp  p_wp  p_bk  p_sh  p_sf  p_sb  p_cs  p_pb  d_po  d_a  d_e  d_dp  d_tp  d_pb  d_wp  d_sb  d_cs start_l1 start_l2 start_l3 start_l4 start_l5 start_l6 start_l7 start_l8 start_l9 start_f1 start_f2 start_f3 start_f4 start_f5 start_f6 start_f7 start_f8 start_f9 start_f10     date  number  site vishome opp  win  loss  tie gametype box pbp
+CIN189804150  CL4  0.0  0.0  0.0  2.0  0.0  0.0  0.0  0.0  0.0    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN  5.0 tebep101    value  34.0  29.0  2.0  5.0  2.0  1.0   0.0    2.0   1.0   0.0    0.0  4.0   0.0  2.0   0.0   NaN    NaN   0.0    NaN      27.0      0.0   34.0  7.0  0.0  1.0   0.0  3.0   1.0  1.0   0.0  2.0    1.0   0.0   0.0   1.0   0.0   1.0   NaN   1.0  27.0 15.0  3.0   0.0   0.0   1.0   0.0   1.0   NaN burkj101 mckee101 chilc101 wallb101 mcalj102 blakh101 tebep101 oconj104 younc102 younc102 oconj104 tebep101 chilc101 wallb101 mckee101 burkj101 mcalj102 blakh101       NaN 18980415     0.0 CIN05       v CIN    0     1    0  regular   y NaN
+CIN189804150  CL4  0.0  0.0  0.0  2.0  0.0  0.0  0.0  0.0  0.0    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN  5.0 tebep101 official   NaN  29.0  2.0  5.0  2.0  1.0   0.0    NaN   NaN   NaN    NaN  4.0   NaN  NaN   0.0   NaN    NaN   NaN    NaN      27.0      NaN   34.0  7.0  NaN  NaN   0.0  3.0   NaN  1.0   NaN  2.0    NaN   NaN   NaN   NaN   NaN   NaN   NaN   NaN  27.0 15.0  3.0   NaN   NaN   1.0   NaN   NaN   NaN burkj101 mckee101 chilc101 wallb101 mcalj102 blakh101 tebep101 oconj104 younc102 younc102 oconj104 tebep101 chilc101 wallb101 mckee101 burkj101 mcalj102 blakh101       NaN 18980415     0.0 CIN05       v CIN    0     1    0  regular   y NaN
+CIN189804150  CIN  0.0  0.0  1.0  1.0  0.0  1.0  0.0  0.0  0.0    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN  4.0 ewinb101    value  34.0  31.0  3.0  7.0  0.0  1.0   0.0    3.0   1.0   0.0    1.0  1.0   0.0  2.0   1.0   NaN    NaN   0.0    NaN      27.0      0.0   34.0  5.0  2.0  1.0   0.0  2.0   2.0  4.0   0.0  2.0    0.0   0.0   0.0   1.0   0.0   0.0   NaN   0.0  27.0 14.0  2.0   0.0   0.0   0.0   0.0   0.0   NaN mcfah102 smitm104 beckj103 milld105 mcphb101 corct101 irwic101 peith101 breit101 breit101 peith101 beckj103 mcphb101 irwic101 corct101 smitm104 mcfah102 milld105       NaN 18980415     0.0 CIN05       h CL4    1     0    0  regular   y NaN
+CIN189804150  CIN  0.0  0.0  1.0  1.0  0.0  1.0  0.0  0.0  0.0    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN  4.0 ewinb101 official   NaN  31.0  3.0  7.0  0.0  1.0   0.0    NaN   NaN   NaN    NaN  1.0   NaN  NaN   1.0   NaN    NaN   NaN    NaN      27.0      NaN   34.0  5.0  NaN  NaN   0.0  2.0   NaN  4.0   NaN  2.0    NaN   NaN   NaN   NaN   NaN   NaN   NaN   NaN  27.0 14.0  2.0   NaN   NaN   0.0   NaN   NaN   NaN mcfah102 smitm104 beckj103 milld105 mcphb101 corct101 irwic101 peith101 breit101 breit101 peith101 beckj103 mcphb101 irwic101 corct101 smitm104 mcfah102 milld105       NaN 18980415     0.0 CIN05       h CL4    1     0    0  regular   y NaN
+LS3189804150  PIT  0.0  0.0  1.0  1.0  0.0  0.0  0.0  1.0  0.0    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN  8.0 watkb101    value  38.0  36.0  3.0 15.0  1.0  1.0   1.0    3.0   1.0   0.0    0.0  1.0   0.0  0.0   0.0   1.0    1.0   0.0    NaN      27.0      0.0   42.0 13.0  0.0  1.0   0.0 10.0   8.0  3.0   0.0  1.0    0.0   1.0   0.0   2.0   0.0   0.0   0.0   0.0  27.0 15.0  2.0   0.0   0.0   0.0   1.0   0.0   0.0 paddd102 donop101 brods101 mccaj105 davih101 greyb101 ely-b101 schrp101 killf101 killf101 schrp101 davih101 paddd102 greyb101 ely-b101 mccaj105 brods101 donop101       NaN 18980415     0.0 LOU03       v LS3    0     1    0  regular   y NaN
+LS3189804150  LS3  0.0  2.0  6.0  0.0  0.0  0.0  1.0  0.0  1.0    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN  5.0 clarf101    value  42.0  37.0 10.0 13.0  0.0  1.0   0.0    9.0   2.0   0.0    0.0  3.0   0.0  1.0   0.0   0.0    0.0   0.0    NaN      27.0      0.0   38.0 15.0  1.0  1.0   1.0  3.0   2.0  1.0   0.0  0.0    0.0   0.0   0.0   1.0   0.0   0.0   1.0   1.0  27.0  9.0  1.0   1.0   0.0   1.0   0.0   0.0   1.0 hoy-d101 ritcc101 clarf101 wagnh101 nancd101 cares101 clinb101 wilsb102 cunnb103 cunnb103 wilsb102 cares101 wagnh101 clinb101 ritcc101 clarf101 hoy-d101 nancd101       NaN 18980415     0.0 LOU03       h PIT    1     0    0  regular   y NaN
+SLN189804150  CHN  0.0  0.0  0.0  1.0  0.0  0.0  1.0  0.0  0.0    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN  6.0 burnt101    value  35.0  33.0  2.0  7.0  1.0  2.0   0.0    2.0   1.0   0.0    0.0  1.0   0.0  1.0   2.0   0.0    0.0   0.0    NaN      27.0      0.0   30.0  4.0  0.0  0.0   0.0  1.0   1.0  1.0   0.0  6.0    0.0   0.0   0.0   0.0   0.0   0.0   1.0   0.0  27.0 12.0  1.0   0.0   0.0   0.0   0.0   0.0   1.0 kilrm102 langb102 dahlb102 everb101 ryanj105 mccob104 connj106 donat101 grifc101 grifc101 donat101 everb101 connj106 mccob104 dahlb102 ryanj105 langb102 kilrm102       NaN 18980415     0.0 STL05       v SLN    1     0    0  regular   y NaN
+SLN189804150  SLN  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  1.0    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN  2.0 hurst801    value  30.0  29.0  1.0  4.0  0.0  0.0   0.0    1.0   0.0   0.0    0.0  1.0   0.0  6.0   0.0   1.0    0.0   0.0    NaN      27.0      0.0   35.0  7.0  1.0  2.0   0.0  2.0   1.0  1.0   0.0  1.0    0.0   0.0   0.0   1.0   0.0   2.0   0.0   0.0  27.0 22.0  3.0   3.0   0.0   0.0   0.0   2.0   0.0 dowdt101 turnt101 holmd101 sugdj101 crosl101 mahom101 hallr101 bierl101 taylj102 taylj102 sugdj101 mahom101 bierl101 hallr101 crosl101 holmd101 dowdt101 turnt101       NaN 18980415     0.0 STL05       h CHN    0     1    0  regular   y NaN
+BLN189804160  WSN  0.0  0.0  0.0  1.0  0.0  0.0  1.0  1.0  0.0    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN 11.0 browt102    value  41.0  37.0  3.0  7.0  2.0  0.0   0.0    2.0   0.0   0.0    1.0  3.0   0.0  9.0   0.0   NaN    NaN   0.0    NaN      24.0      0.0   40.0 17.0  2.0  0.0   0.0  8.0   8.0  1.0   0.0  4.0    0.0   0.0   0.0   0.0   0.0   2.0   NaN   0.0  24.0 12.0  1.0   0.0   0.0   0.0   0.0   2.0   NaN selbk101 gettj101 leaht101 doylj103 mcgud101 browt102 wrigz101 mercw101 weyhg101 weyhg101 mcgud101 doylj103 leaht101 mercw101 wrigz101 selbk101 browt102 gettj101       NaN 18980416     0.0 BAL07       v BLN    0     1    0  regular   y NaN
+BLN189804160  BLN  5.0  1.0  0.0  0.0  1.0  0.0  0.0  1.0  NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN  8.0 hanln101    value  40.0  39.0  8.0 17.0  2.0  0.0   0.0    7.0   0.0   0.0    0.0  1.0   0.0  4.0   2.0   NaN    NaN   0.0    NaN      27.0      0.0   41.0  7.0  2.0  0.0   0.0  3.0   1.0  3.0   0.0  9.0    1.0   1.0   0.0   0.0   0.0   0.0   NaN   0.0  27.0 10.0  6.0   0.0   0.0   0.0   1.0   0.0   NaN mcgrj101 keelw101 jennh101 kellj106 stenj101 demog101 mcgad102 clarb103 mcjad101 mcjad101 clarb103 mcgad102 demog101 mcgrj101 jennh101 kellj106 stenj101 keelw101       NaN 18980416     0.0 BAL07       h WSN    1     0    0  regular   y NaN
+
+Missing values:
+gid               0
+team              0
+inn1           2439
+inn2           2473
+inn3           2482
+inn4           2482
+inn5           2568
+inn6           3786
+inn7           5915
+inn8           9764
+inn9         119110
+inn10        455030
+inn11        476130
+inn12        487663
+inn13        493978
+inn14        497488
+inn15        499469
+inn16        500489
+inn17        501098
+inn18        501382
+inn19        501571
+inn20        501683
+inn21        501733
+inn22        501755
+inn23        501778
+inn24        501783
+inn25        501793
+inn26        501797
+inn27        501799
+inn28        501799
+lob            7365
+mgr              32
+stattype          0
+b_pa          58860
+b_ab           7392
+b_r              48
+b_h            2319
+b_d            6830
+b_t            7088
+b_hr           6155
+b_rbi         29862
+b_sh          12599
+b_sf          75125
+b_hbp         16127
+b_w           10765
+b_iw          75426
+b_k           19349
+b_sb           7847
+b_cs          61946
+b_gdp         67639
+b_xi          60396
+b_roe         88470
+p_ipouts         40
+p_noout       83679
+p_bfp          7927
+p_h            2300
+p_d           58253
+p_t           58508
+p_hr           6168
+p_r              39
+p_er          19381
+p_w            7219
+p_iw          75424
+p_k            8171
+p_hbp         12658
+p_wp          13028
+p_bk          13177
+p_sh          23874
+p_sf          75127
+p_sb          59605
+p_cs          86511
+p_pb          59504
+d_po             28
+d_a            8860
+d_e            1826
+d_dp          59208
+d_tp          54214
+d_pb          12202
+d_wp          59489
+d_sb          59608
+d_cs          86509
+start_l1       7288
+start_l2       7306
+start_l3       7308
+start_l4       7311
+start_l5       7325
+start_l6       7331
+start_l7       7332
+start_l8       7329
+start_l9       7281
+start_f1       1794
+start_f2       3058
+start_f3       7295
+start_f4       7326
+start_f5       7340
+start_f6       7300
+start_f7       7343
+start_f8       7332
+start_f9       7342
+start_f10    371186
+date              0
+number        24839
+site              0
+vishome           0
+opp               0
+win               0
+loss              0
+tie               0
+gametype          0
+box            7395
+pbp           45919
+
+Date range: 1898-04-15 to 2025-11-01
 
 
 File: data\raw\retrosheet\gameinfo.csv
 --------------------------------------
-Status: MISSING
-Instruction: place this file at the path above if available.
+Status: FOUND
+Shape: (224877, 43)
+
+Columns:
+gid
+visteam
+hometeam
+site
+date
+number
+starttime
+daynight
+innings
+tiebreaker
+usedh
+htbf
+timeofgame
+attendance
+fieldcond
+precip
+sky
+temp
+winddir
+windspeed
+oscorer
+forfeit
+suspend
+umphome
+ump1b
+ump2b
+ump3b
+umplf
+umprf
+wp
+lp
+save
+gametype
+vruns
+hruns
+wteam
+lteam
+line
+batteries
+lineups
+box
+pbp
+season
+
+Dtypes:
+gid               str
+visteam           str
+hometeam          str
+site              str
+date            int64
+number        float64
+starttime         str
+daynight          str
+innings       float64
+tiebreaker    float64
+usedh          object
+htbf           object
+timeofgame    float64
+attendance     object
+fieldcond         str
+precip            str
+sky               str
+temp           object
+winddir           str
+windspeed      object
+oscorer           str
+forfeit           str
+suspend       float64
+umphome           str
+ump1b             str
+ump2b             str
+ump3b             str
+umplf             str
+umprf             str
+wp                str
+lp                str
+save              str
+gametype          str
+vruns           int64
+hruns           int64
+wteam             str
+lteam             str
+line              str
+batteries         str
+lineups           str
+box               str
+pbp               str
+season          int64
+
+First 10 rows:
+         gid visteam hometeam  site     date  number starttime daynight  innings  tiebreaker usedh htbf  timeofgame attendance fieldcond  precip     sky temp winddir windspeed oscorer forfeit  suspend  umphome    ump1b ump2b ump3b umplf umprf       wp       lp save gametype  vruns  hruns wteam lteam line batteries lineups box pbp  season
+CIN189804150     CL4      CIN CIN05 18980415     0.0    0:00PM      day      NaN         NaN False True       100.0    11000.0   unknown unknown unknown  0.0 unknown      -1.0     NaN     NaN      NaN sware101 woodg104   NaN   NaN   NaN   NaN breit101 younc102  NaN  regular      2      3   CIN   CL4    y      both       y   y NaN    1898
+LS3189804150     PIT      LS3 LOU03 18980415     0.0    0:00PM      day      NaN         NaN False True        80.0    10000.0   unknown unknown unknown  0.0 unknown      -1.0     NaN     NaN      NaN cushc801 heydj901   NaN   NaN   NaN   NaN cunnb103 killf101  NaN  regular      3     10   LS3   PIT    y      both       y   y NaN    1898
+SLN189804150     CHN      SLN STL05 18980415     0.0    0:00PM      day      NaN         NaN False  NaN       105.0    12000.0   unknown unknown unknown  0.0 unknown      -1.0     NaN     NaN      NaN mcdoj105 odayh101   NaN   NaN   NaN   NaN grifc101 taylj102  NaN  regular      2      1   CHN   SLN    y      both       y   y NaN    1898
+BLN189804160     WSN      BLN BAL07 18980416     0.0    0:00PM      day      NaN         NaN False  NaN       135.0     6518.0   unknown unknown unknown  0.0 unknown      -1.0     NaN     NaN      NaN lynct901 connt901   NaN   NaN   NaN   NaN mcjad101 weyhg101  NaN  regular      3      8   BLN   WSN    y      both       y   y NaN    1898
+CIN189804160     CL4      CIN CIN05 18980416     0.0    0:00PM      day      NaN         NaN False True       110.0     6504.0   unknown unknown unknown  0.0 unknown      -1.0     NaN     NaN      NaN woodg104 sware101   NaN   NaN   NaN   NaN powej105 hillb102  NaN  regular      3      1   CL4   CIN    y      both       y   y NaN    1898
+LS3189804160     PIT      LS3 LOU03 18980416     0.0    0:00PM      day      NaN         NaN False  NaN        80.0    10000.0   unknown unknown unknown  0.0 unknown      -1.0     NaN     NaN      NaN cushc801 heydj901   NaN   NaN   NaN   NaN rhinb101 dowlp101  NaN  regular      3      1   PIT   LS3    y      both       y   y NaN    1898
+NY1189804160     BSN      NY1 NYC10 18980416     0.0    0:00PM      day      NaN         NaN False  NaN       125.0    18000.0   unknown unknown unknown  0.0 unknown      -1.0     NaN     NaN      NaN snydp101 currw101   NaN   NaN   NaN   NaN nichk101 dohee101  NaN  regular      4      2   BSN   NY1    y      both       y   y NaN    1898
+PHI189804160     BRO      PHI PHI09 18980416     0.0    0:00PM      day      NaN         NaN False True       105.0    16000.0   unknown unknown unknown  0.0 unknown      -1.0     NaN     NaN      NaN emslb101 andre101   NaN   NaN   NaN   NaN kennb101 donar101  NaN  regular      7      6   BRO   PHI    y      both       y   y NaN    1898
+CIN189804170     CL4      CIN CIN05 18980417     0.0    0:00PM      day      NaN         NaN False True       115.0    15504.0   unknown unknown unknown  0.0 unknown      -1.0     NaN     NaN      NaN sware101 woodg104   NaN   NaN   NaN   NaN hawlp101 kelbg101  NaN  regular      1     12   CIN   CL4    y      both       y   y NaN    1898
+LS3189804170     PIT      LS3 LOU03 18980417     0.0    0:00PM      day      NaN         NaN False  NaN       118.0    13000.0   unknown unknown unknown  0.0 unknown      -1.0     NaN     NaN      NaN cushc801 heydj901   NaN   NaN   NaN   NaN tannj101 frasc101  NaN  regular      5      4   PIT   LS3    y      both       y   y NaN    1898
+
+Missing values:
+gid                0
+visteam            0
+hometeam           0
+site               0
+date               0
+number         10020
+starttime     109869
+daynight        1824
+innings       210448
+tiebreaker    211807
+usedh           4953
+htbf          224525
+timeofgame      5407
+attendance      3385
+fieldcond       5493
+precip          5478
+sky             5491
+temp            5494
+winddir         5495
+windspeed       5497
+oscorer       170142
+forfeit       224829
+suspend       224674
+umphome         4653
+ump1b           4992
+ump2b           8965
+ump3b           8753
+umplf         209881
+umprf         210076
+wp              1989
+lp              2329
+save          146184
+gametype           0
+vruns              0
+hruns              0
+wteam           1041
+lteam           1041
+line            1393
+batteries       1135
+lineups         3437
+box             3443
+pbp            18991
+season             0
+
+Date range: 1898-04-15 to 2025-11-01
 
 
 File: data\processed\pitcher_game_logs.csv
 ------------------------------------------
-Status: MISSING
-Instruction: place this file at the path above if available.
+Status: FOUND
+Shape: (190317, 17)
+
+Columns:
+game_date
+season
+game_pk
+retrosheet_game_id
+team
+opponent
+home_away
+pitcher_id
+pitcher_name
+is_starter
+innings_pitched
+earned_runs
+strikeouts
+walks
+hits_allowed
+home_runs_allowed
+batters_faced
+
+Dtypes:
+game_date                 str
+season                  int64
+game_pk                 int64
+retrosheet_game_id        str
+team                      str
+opponent                  str
+home_away                 str
+pitcher_id                str
+pitcher_name              str
+is_starter              int64
+innings_pitched       float64
+earned_runs           float64
+strikeouts            float64
+walks                 float64
+hits_allowed          float64
+home_runs_allowed     float64
+batters_faced         float64
+
+First 10 rows:
+ game_date  season  game_pk retrosheet_game_id              team          opponent home_away pitcher_id pitcher_name  is_starter  innings_pitched  earned_runs  strikeouts  walks  hits_allowed  home_runs_allowed  batters_faced
+2012-03-28    2012   317775       OAK201203280 Oakland Athletics  Seattle Mariners      home   mccab001     mccab001           1         7.000000          1.0         3.0    0.0           6.0                1.0           26.0
+2012-03-28    2012   317775       OAK201203280 Oakland Athletics  Seattle Mariners      home   cookr001     cookr001           0         1.000000          0.0         1.0    0.0           0.0                0.0            3.0
+2012-03-28    2012   317775       OAK201203280 Oakland Athletics  Seattle Mariners      home   balfg001     balfg001           0         1.000000          0.0         0.0    0.0           0.0                0.0            3.0
+2012-03-28    2012   317775       OAK201203280 Oakland Athletics  Seattle Mariners      home   fuenb001     fuenb001           0         1.000000          0.0         0.0    0.0           0.0                0.0            3.0
+2012-03-28    2012   317775       OAK201203280 Oakland Athletics  Seattle Mariners      home   caria001     caria001           0         0.333333          2.0         0.0    0.0           2.0                0.0            3.0
+2012-03-28    2012   317775       OAK201203280 Oakland Athletics  Seattle Mariners      home   blevj001     blevj001           0         0.666667          0.0         0.0    0.0           1.0                0.0            2.0
+2012-03-28    2012   317775       OAK201203280  Seattle Mariners Oakland Athletics      away   hernf002     hernf002           1         8.000000          1.0         6.0    0.0           5.0                0.0           31.0
+2012-03-28    2012   317775       OAK201203280  Seattle Mariners Oakland Athletics      away   wilht001     wilht001           0         2.000000          0.0         2.0    0.0           0.0                0.0            6.0
+2012-03-28    2012   317775       OAK201203280  Seattle Mariners Oakland Athletics      away   leagb001     leagb001           0         1.000000          0.0         2.0    0.0           1.0                0.0            4.0
+2012-03-29    2012   318969       OAK201203290 Oakland Athletics  Seattle Mariners      home   colob001     colob001           1         8.000000          1.0         6.0    1.0           3.0                1.0           28.0
+
+Missing values:
+game_date             0
+season                0
+game_pk               0
+retrosheet_game_id    0
+team                  0
+opponent              0
+home_away             0
+pitcher_id            0
+pitcher_name          0
+is_starter            0
+innings_pitched       0
+earned_runs           0
+strikeouts            0
+walks                 0
+hits_allowed          0
+home_runs_allowed     0
+batters_faced         0
+
+Date range: 2012-03-28 to 2021-10-03
 
 
 File: data\processed\bullpen_game_logs.csv
 ------------------------------------------
-Status: MISSING
-Instruction: place this file at the path above if available.
+Status: FOUND
+Shape: (45452, 17)
 
+Columns:
+game_date
+season
+game_pk
+retrosheet_game_id
+team
+opponent
+home_away
+starter_innings
+starter_short_outing
+bullpen_innings
+bullpen_batters_faced
+relievers_used
+bullpen_earned_runs
+bullpen_hits_allowed
+bullpen_walks
+bullpen_strikeouts
+extra_innings_game
 
-Summary
+Dtypes:
+game_date                    str
+season                     int64
+game_pk                    int64
+retrosheet_game_id           str
+team                         str
+opponent                     str
+home_away                    str
+starter_innings          float64
+starter_short_outing       int64
+bullpen_innings          float64
+bullpen_batters_faced    float64
+relievers_used             int64
+bullpen_earned_runs      float64
+bullpen_hits_allowed     float64
+bullpen_walks            float64
+bullpen_strikeouts       float64
+extra_innings_game         int64
 
--------
+First 10 rows:
+ game_date  season  game_pk retrosheet_game_id                team            opponent home_away  starter_innings  starter_short_outing  bullpen_innings  bullpen_batters_faced  relievers_used  bullpen_earned_runs  bullpen_hits_allowed  bullpen_walks  bullpen_strikeouts  extra_innings_game
+2012-03-28    2012   317775       OAK201203280   Oakland Athletics    Seattle Mariners      home         7.000000                     0         4.000000                   14.0               5                  2.0                   3.0            0.0                 1.0                   0
+2012-03-28    2012   317775       OAK201203280    Seattle Mariners   Oakland Athletics      away         8.000000                     0         3.000000                   10.0               2                  0.0                   1.0            0.0                 4.0                   0
+2012-03-29    2012   318969       OAK201203290   Oakland Athletics    Seattle Mariners      home         8.000000                     0         1.000000                    3.0               1                  0.0                   0.0            0.0                 1.0                   0
+2012-03-29    2012   318969       OAK201203290    Seattle Mariners   Oakland Athletics      away         6.333333                     0         1.666667                   10.0               3                  3.0                   5.0            0.0                 2.0                   0
+2012-04-04    2012   317733       MIA201204040       Miami Marlins St. Louis Cardinals      home         6.000000                     0         3.000000                   13.0               4                  1.0                   3.0            1.0                 1.0                   0
+2012-04-04    2012   317733       MIA201204040 St. Louis Cardinals       Miami Marlins      away         7.333333                     0         1.666667                    7.0               3                  0.0                   2.0            0.0                 3.0                   0
+2012-04-05    2012   317734       NYN201204050      Atlanta Braves       New York Mets      away         5.000000                     0         3.000000                   12.0               2                  0.0                   3.0            1.0                 2.0                   0
+2012-04-05    2012   317734       NYN201204050       New York Mets      Atlanta Braves      home         5.000000                     0         4.000000                   15.0               4                  0.0                   2.0            1.0                 3.0                   0
+2012-04-05    2012   317735       DET201204050      Boston Red Sox      Detroit Tigers      away         7.000000                     0         1.333333                   10.0               4                  2.0                   4.0            1.0                 0.0                   0
+2012-04-05    2012   317735       DET201204050      Detroit Tigers      Boston Red Sox      home         8.000000                     0         1.000000                    6.0               1                  2.0                   3.0            0.0                 1.0                   0
 
-Missing files: 5 / 5
+Missing values:
+game_date                0
+season                   0
+game_pk                  0
+retrosheet_game_id       0
+team                     0
+opponent                 0
+home_away                0
+starter_innings          0
+starter_short_outing     0
+bullpen_innings          0
+bullpen_batters_faced    0
+relievers_used           0
+bullpen_earned_runs      0
+bullpen_hits_allowed     0
+bullpen_walks            0
+bullpen_strikeouts       0
+extra_innings_game       0
 
-Real pitcher/bullpen performance testing cannot be claimed until real logs are added.
+Date range: 2012-03-28 to 2021-10-03

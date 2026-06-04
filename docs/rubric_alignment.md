@@ -1,0 +1,9 @@
+# Rubric Alignment
+
+| Rubric category | What the project shows | File or evidence location | Remaining limitation |
+|---|---|---|---|
+| Problem & Insight | Reframes MLB prediction as a probability-market benchmarking problem rather than a simple winner-prediction task. | `README.md`, `docs/final_project_summary.md`, `docs/sportsbook_beating_plan.md` | Real-time market data and richer context are still needed for a production edge test. |
+| Execution & Technical Work | Implements data collection, Elo, leakage-safe features, calibration, odds ingestion, no-vig conversion, sportsbook evaluation, walk-forward testing, backtest stability, residual modeling, and Retrosheet pitcher/bullpen integration. | `src/`, `data/processed/`, `outputs/*summary.txt` | Raw data files must be downloaded manually and are not committed. |
+| Evaluation & Evidence | Uses log loss, Brier score, Brier Skill Score, calibration, walk-forward folds, and stability diagnostics. Reports that the model does not robustly beat sportsbook odds. | `outputs/kaggle_market_evaluation_summary.txt`, `outputs/walk_forward_summary.txt`, `outputs/backtest_stability_summary.txt`, `outputs/enhanced_market_model_summary.txt` | Kaggle odds contain one moneyline column, so CLV is not evaluated. |
+| Communication & Presentation | Provides final summary, video outline, script, demo plan, README links, and clear distinction between real, proxy, synthetic, and placeholder data. | `docs/final_project_summary.md`, `docs/video_outline_final.md`, `docs/video_script_final.md`, `docs/demo_plan.md`, `README.md` | The final video still needs to be recorded. |
+| Process, Integrity & Disclosure | Discloses AI assistance, data limitations, synthetic odds testing, raw data handling, and avoids unsupported sportsbook-beating claims. | `README.md`, `docs/ai_usage_disclosure.md`, `docs/final_project_summary.md` | None for submission readiness, assuming raw licensed data is not committed. |
