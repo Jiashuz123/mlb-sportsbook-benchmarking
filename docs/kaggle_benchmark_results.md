@@ -41,3 +41,10 @@ Closing line value was not evaluated because the Kaggle file has only one moneyl
 
 The standalone model did not beat the sportsbook. A sportsbook-heavy blended model very slightly improved log loss and Brier Skill Score versus the sportsbook on 2021, but the edge is small and should be treated as exploratory rather than robust sportsbook-beating performance.
 
+## Pitcher/Bullpen Upgrade Status
+
+The walk-forward stability pass showed that the current model does not stably beat sportsbook probabilities. The next improvement path is to add real starting pitcher and bullpen fatigue features.
+
+As of the current run, real Retrosheet-style pitcher and bullpen logs are not available in the repository. The enhanced feature pipeline creates structurally valid placeholder features, but those placeholders cannot be used to claim improved predictive performance.
+
+No sportsbook-beating claim should be made unless real pitcher/bullpen logs are added and the enhanced model beats sportsbook probabilities across multiple walk-forward folds.

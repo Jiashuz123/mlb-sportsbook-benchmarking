@@ -1,0 +1,14 @@
+Market enhanced feature audit
+=============================
+
+Base feature rows: 22765
+Enhanced feature rows: 22765
+Row count matches base features: True
+Duplicate game_pk count: 0
+Missing values after filling: 0
+Same-game score columns present: None
+Target leakage check: PASS - target home_win retained only as supervised target.
+Pitcher feature source: placeholder
+Bullpen feature source: placeholder
+Real pitcher and bullpen features available: False
+Enhanced table is structurally valid, but performance improvement cannot be claimed until real logs are added.

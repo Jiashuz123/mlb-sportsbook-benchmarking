@@ -299,6 +299,22 @@ python src/market_edge_diagnostics.py
 python src/backtest_stability.py
 ```
 
+## Pitcher and Bullpen Feature Upgrade
+
+The next planned improvement is to replace neutral pitcher and bullpen placeholders with real historical usage logs. The current sportsbook benchmark did not stably beat the market, so the project now focuses on whether baseball-specific context can improve marginally over sportsbook probability.
+
+Expected data sources are described in `docs/retrosheet_pitcher_bullpen_data_guide.md`. The scripts below inspect available Retrosheet-style files, build leakage-safe starter and bullpen features, merge them into the market feature table, and run the enhanced walk-forward benchmark:
+
+```bash
+python src/inspect_retrosheet_data.py
+python src/build_real_pitcher_features.py
+python src/build_real_bullpen_features.py
+python src/build_features_market_enhanced.py
+python src/train_enhanced_market_model.py
+```
+
+At the moment, real pitcher and bullpen logs are not included, so the enhanced feature table uses neutral placeholders. No improved-performance or sportsbook-beating claim should be made unless real logs are added and the enhanced model beats sportsbook across multiple folds.
+
 ## Data Needed To Compete Against Sportsbooks
 
 The current model is not enough to claim sportsbook-beating performance. Real odds are the primary missing benchmark. Until real opening and closing moneylines are merged, the project can evaluate modeling quality but cannot evaluate true market edge.

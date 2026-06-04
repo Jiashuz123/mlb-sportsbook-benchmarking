@@ -1,0 +1,43 @@
+Retrosheet data inspection
+
+===========================
+
+
+
+File: data\raw\retrosheet\pitching.csv
+--------------------------------------
+Status: MISSING
+Instruction: place this file at the path above if available.
+
+
+File: data\raw\retrosheet\teamstats.csv
+---------------------------------------
+Status: MISSING
+Instruction: place this file at the path above if available.
+
+
+File: data\raw\retrosheet\gameinfo.csv
+--------------------------------------
+Status: MISSING
+Instruction: place this file at the path above if available.
+
+
+File: data\processed\pitcher_game_logs.csv
+------------------------------------------
+Status: MISSING
+Instruction: place this file at the path above if available.
+
+
+File: data\processed\bullpen_game_logs.csv
+------------------------------------------
+Status: MISSING
+Instruction: place this file at the path above if available.
+
+
+Summary
+
+-------
+
+Missing files: 5 / 5
+
+Real pitcher/bullpen performance testing cannot be claimed until real logs are added.

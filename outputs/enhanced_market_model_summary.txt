@@ -1,0 +1,31 @@
+Enhanced market model summary
+=============================
+
+Real pitcher and bullpen features available: False
+Numeric feature count: 74
+
+Walk-forward metrics:
+ fold  test_year                model_name  accuracy  log_loss  brier_score  brier_skill_vs_sportsbook  selected_alpha beat_sportsbook_on_fold  n_games
+    1       2018         Sportsbook Market  0.586119  0.670837     0.239067                   0.000000            1.00                     NaN     2363
+    1       2018 Enhanced Sportsbook Blend  0.586119  0.670837     0.239067                   0.000000            1.00                   False     2363
+    1       2018  Enhanced Market Residual  0.585273  0.670840     0.239068                  -0.000003            1.00                   False     2363
+    1       2018 Enhanced Standalone Model  0.581887  0.672721     0.239957                  -0.003722            1.00                   False     2363
+    1       2018      Old Calibrated Model  0.570461  0.674416     0.240829                  -0.007370            1.00                   False     2363
+    2       2019  Enhanced Market Residual  0.601354  0.663764     0.235688                   0.000023            1.00                    True     2363
+    2       2019         Sportsbook Market  0.599238  0.663780     0.235693                   0.000000            1.00                     NaN     2363
+    2       2019 Enhanced Sportsbook Blend  0.599238  0.663780     0.235693                   0.000000            1.00                   False     2363
+    2       2019 Enhanced Standalone Model  0.606856  0.664524     0.236058                  -0.001549            1.00                   False     2363
+    2       2019      Old Calibrated Model  0.579348  0.672017     0.239625                  -0.016683            1.00                   False     2363
+    3       2021         Sportsbook Market  0.594466  0.669462     0.238376                   0.000000            0.55                     NaN     2313
+    3       2021  Enhanced Market Residual  0.594898  0.669650     0.238465                  -0.000377            0.55                   False     2313
+    3       2021 Enhanced Sportsbook Blend  0.591872  0.669694     0.238484                  -0.000454            0.55                   False     2313
+    3       2021 Enhanced Standalone Model  0.588846  0.670273     0.238754                  -0.001587            0.55                   False     2313
+    3       2021      Old Calibrated Model  0.576308  0.675423     0.241282                  -0.012194            0.55                   False     2313
+
+Fold wins versus sportsbook by enhanced model:
+model_name
+Enhanced Market Residual     1
+Enhanced Sportsbook Blend    0
+Enhanced Standalone Model    0
+
+Conclusion: Performance improvement cannot be tested because pitcher/bullpen features are placeholders.
