@@ -50,14 +50,11 @@ The latest audit confirms real logs were used:
 
 ## Evaluation & Evidence
 
-Early 2019-2024 model results:
+Early Elo and logistic models established the modeling pipeline, but the final evaluation focuses on whether the project adds value beyond sportsbook probabilities.
 
-- Dataset size: `13,045` MLB games
-- Elo overall log loss: `0.6848`
-- Logistic model 2024 test log loss: `0.6843`
-- Platt calibrated 2024 test log loss: `0.6835`
+The standard sportsbook benchmark did not show a robust edge. The strongest positive result came from a simulated 1% low-vig market with line-shopping. Monte Carlo simulation looked strong if the observed edge generalizes, but the conservative half-edge scenario moved close to breakeven. No real profitability claim is supported without real exchange/Kalshi-style data, liquidity, fills, fees, and more out-of-sample tests.
 
-The strongest real sportsbook benchmark uses the Kaggle MLB Vegas odds file, which covers 2012-2021. The benchmark split is:
+The main real sportsbook benchmark uses the Kaggle MLB Vegas odds file, which covers 2012-2021. The benchmark split is:
 
 - Train: 2012-2018
 - Validation: 2019
@@ -118,7 +115,7 @@ The selected rules mostly favored a `0.0100` line improvement. The test result i
 
 A Monte Carlo simulation estimated what might happen if the selected line-shopping/reliability strategy were run for larger bet counts. The empirical bootstrap, which samples from the 28 observed test bets, estimated probability of profit at `0.983` after 100 bets and `0.999` after 200 bets. However, this assumes the observed edge generalizes. In the conservative half-edge parametric scenario, probability of profit fell to `0.531` after 100 bets and `0.550` after 200 bets. The simulation strengthens the result only as a conditional exploratory finding; it does not prove the edge is real.
 
-Conclusion: the current model does not support a robust sportsbook-beating claim. The value of the project is the reproducible benchmark pipeline, the real market comparison, and the honest failure analysis showing how difficult it is to improve on sportsbook probabilities.
+Conclusion: the standard sportsbook benchmark did not show a robust edge. The strongest positive result came from a simulated 1% low-vig market with line-shopping, where the model found a small exploratory profitable subset. Monte Carlo simulation suggests the strategy could be profitable if the observed edge generalizes, but the half-edge scenario shows that the result is fragile. Therefore, this is an exploratory signal, not proof of real profitability.
 
 ## Communication & Presentation
 
