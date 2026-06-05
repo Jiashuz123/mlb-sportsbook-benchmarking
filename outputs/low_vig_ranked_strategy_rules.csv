@@ -1,0 +1,4 @@
+fold,validation_year,test_year,selection_status,strategy_name,score_column,policy_type,k,side_filter,market_range,validation_ROI,validation_n_bets,test_ROI,test_n_bets
+1,2017,2018,selected,rank_score_ev|top_per_month|k=5|away_only|0.35_to_0.65,rank_score_ev,top_per_month,5,away_only,0.35_to_0.65,0.21950329402045513,35,0.23411458331647747,37
+2,2018,2019,selected,rank_score_ev|top_per_month|k=5|all|0.40_to_0.60,rank_score_ev,top_per_month,5,all,0.40_to_0.60,0.34262165183692606,36,0.15364629394362295,35
+3,2019,2021,selected,rank_score_edge|top_per_season|k=25|away_only|0.30_to_0.70,rank_score_edge,top_per_season,25,away_only,0.30_to_0.70,0.8587225394346251,25,-0.11517238447160061,25

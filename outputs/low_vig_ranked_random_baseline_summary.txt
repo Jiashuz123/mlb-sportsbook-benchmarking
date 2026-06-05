@@ -1,0 +1,11 @@
+Random baseline comparison
+==========================
+
+Simulations per fold: 1000
+Random bets are sampled from the same test year with the same number of bets as the selected ranked strategy.
+
+    fold      test_year  n_bets  ranked_ROI  mean_random_ROI  median_random_ROI  random_ROI_p05  random_ROI_p95  ranked_percentile_vs_random  probability_random_ROI_ge_ranked
+       1           2018      37    0.234115        -0.009532          -0.007834       -0.297755        0.277653                        0.923                             0.077
+       2           2019      35    0.153646        -0.012074          -0.017614       -0.275082        0.275361                        0.837                             0.163
+       3           2021      25   -0.115172        -0.009383          -0.009576       -0.349302        0.315094                        0.298                             0.702
+combined 2018_2019_2021      97    0.115057        -0.010411          -0.012367       -0.186646        0.173907                        0.876                             0.124

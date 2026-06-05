@@ -1,0 +1,6 @@
+Statcast feature audit
+======================
+
+Rows: 22765
+Source counts: {'placeholder': 22765}
+Statcast files not found. Skipping Statcast features.

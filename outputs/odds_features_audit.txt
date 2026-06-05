@@ -1,0 +1,7 @@
+Odds feature audit
+==================
+
+Rows: 22765
+Source counts: {'placeholder': 22765}
+Evaluation-only columns: ['close_market_home_prob_evaluation_only']
+WARNING: data/raw/odds/multi_book_odds.csv not found. Using placeholder odds features.

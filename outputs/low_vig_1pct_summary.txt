@@ -1,0 +1,38 @@
+1% low-vig market simulation summary
+====================================
+
+This simulates a best-book / low-fee market with total overround 1.01.
+It does not modify the original Kaggle moneylines and is not real exchange/Kalshi data.
+Rules are selected on validation years only and applied unchanged to test years.
+Candidate bets at 1% overround: 44304
+Clipped implied probabilities: 0
+Overround tolerance failures: 0
+Plot status: matplotlib unavailable; 1% low-vig plots skipped.
+
+Mode summary:
+      mode  positive_test_folds  average_test_ROI  average_test_bets
+diagnostic                    2          0.243431           4.666667
+    strict                    0               NaN           0.000000
+
+Selected rules:
+      mode  fold  validation_year  test_year rule_type  ev_threshold  edge_threshold max_edge_cap market_range    side_filter  min_validation_bets                                                              selection_reason  validation_ROI  validation_n_bets  test_ROI  test_n_bets
+    strict     1             2017       2018  selected          0.01           0.000          NaN 0.35_to_0.65 favorites_only                100.0         Selected on validation ROI/EV with bet-count and drawdown preference.        0.077910                146       NaN            0
+    strict     2             2018       2019    no_bet           NaN             NaN          NaN         none           none                  NaN No validation rule had positive ROI, positive EV, and the required bet count.             NaN                  0       NaN            0
+    strict     3             2019       2021    no_bet           NaN             NaN          NaN         none           none                  NaN No validation rule had positive ROI, positive EV, and the required bet count.             NaN                  0       NaN            0
+diagnostic     1             2017       2018  selected          0.00           0.005         None 0.40_to_0.60      home_only                 25.0         Selected on validation ROI/EV with bet-count and drawdown preference.        0.122305                117       NaN            0
+diagnostic     2             2018       2019  selected          0.00           0.000         None 0.30_to_0.70      home_only                 25.0         Selected on validation ROI/EV with bet-count and drawdown preference.        0.139235                 31  0.106573            7
+diagnostic     3             2019       2021  selected          0.00           0.000         None          all            all                 25.0         Selected on validation ROI/EV with bet-count and drawdown preference.        0.197429                 28  0.380288            7
+
+Test results:
+      mode  fold  n_bets      ROI  total_profit  win_rate  average_EV  average_edge  max_drawdown
+    strict     1       0      NaN      0.000000       NaN         NaN           NaN           0.0
+    strict     2       0      NaN      0.000000       NaN         NaN           NaN           0.0
+    strict     3       0      NaN      0.000000       NaN         NaN           NaN           0.0
+diagnostic     1       0      NaN      0.000000       NaN         NaN           NaN           0.0
+diagnostic     2       7 0.106573      0.746012  0.428571    0.001282      0.000528           3.0
+diagnostic     3       7 0.380288      2.662016  0.571429    0.001768      0.000710           2.0
+
+Strict positive test folds: 0 / 3
+Diagnostic positive test folds: 2 / 3
+Interpretation: Possible signal in diagnostic mode, but not robust enough for a final profitability claim.
+Diagnostic note: The primary issue is validation-to-test transfer and sparse qualifying test bets, not lack of validation candidates.

@@ -1,0 +1,2 @@
+total_test_bets,total_profit,combined_ROI,positive_ROI_folds,bootstrap_roi_ci_low,bootstrap_roi_ci_high,bootstrap_prob_roi_gt_0,mean_random_ROI,median_random_ROI,probability_random_ROI_ge_strategy
+28,6.884546841298455,0.24587667290351625,2,-0.20543778445708694,0.6866023768419958,0.843,0.019566261511685595,0.015081082518982568,0.136

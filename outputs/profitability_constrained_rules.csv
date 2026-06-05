@@ -1,0 +1,7 @@
+mode,fold,train_years,validation_year,test_year,selection,min_EV,min_edge,max_edge,market_prob_range,side_filter,rank_policy,top_k,validation_ROI,validation_n_bets,validation_bootstrap_prob_roi_gt_0,validation_bootstrap_roi_p10,test_ROI,test_n_bets,selection_reason
+strict,1,2012-2016,2017,2018,selected,0.0,0.005,,0.40_to_0.60,home,none,,0.12230500582509947,117,0.915,0.0038411487835472505,,0,Selected by validation profitability constraints and selection score.
+strict,2,2012-2017,2018,2019,selected,0.0,0.0,0.1,0.40_to_0.60,all,top_k_per_month,10.0,0.18053021375889283,30,0.855,-0.04876334327861953,0.065814693237732,10,Selected by validation profitability constraints and selection score.
+strict,3,2012-2018,2019,2021,selected,0.0,0.0,,all,all,top_k_per_year,25.0,0.34112069706144316,25,0.885,-0.011479157852062742,0.3802879548102033,7,Selected by validation profitability constraints and selection score.
+ultra_strict,1,2012-2016,2017,2018,selected,0.0,0.005,,0.40_to_0.60,home,none,,0.12230500582509947,117,0.92,0.012135609984230623,,0,Selected by validation profitability constraints and selection score.
+ultra_strict,2,2012-2017,2018,2019,no_bet,,,,none,none,none,,,0,,,,0,No validation rule satisfied profitability constraints.
+ultra_strict,3,2012-2018,2019,2021,no_bet,,,,none,none,none,,,0,,,,0,No validation rule satisfied profitability constraints.

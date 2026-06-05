@@ -1,0 +1,7 @@
+mode,fold,validation_year,test_year,rule_type,ev_threshold,edge_threshold,max_edge_cap,market_range,side_filter,min_validation_bets,selection_reason,validation_ROI,validation_n_bets,test_ROI,test_n_bets
+strict,1,2017,2018,selected,0.01,0.0,,0.35_to_0.65,favorites_only,100.0,Selected on validation ROI/EV with bet-count and drawdown preference.,0.07791048073151463,146,,0
+strict,2,2018,2019,no_bet,,,,none,none,,"No validation rule had positive ROI, positive EV, and the required bet count.",,0,,0
+strict,3,2019,2021,no_bet,,,,none,none,,"No validation rule had positive ROI, positive EV, and the required bet count.",,0,,0
+diagnostic,1,2017,2018,selected,0.0,0.005,,0.40_to_0.60,home_only,25.0,Selected on validation ROI/EV with bet-count and drawdown preference.,0.12230500582509947,117,,0
+diagnostic,2,2018,2019,selected,0.0,0.0,,0.30_to_0.70,home_only,25.0,Selected on validation ROI/EV with bet-count and drawdown preference.,0.13923475554942263,31,0.10657319161977731,7
+diagnostic,3,2019,2021,selected,0.0,0.0,,all,all,25.0,Selected on validation ROI/EV with bet-count and drawdown preference.,0.19742919380485993,28,0.3802879548102033,7

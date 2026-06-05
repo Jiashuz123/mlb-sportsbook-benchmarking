@@ -1,0 +1,7 @@
+Bootstrap robustness summary
+============================
+
+Bootstrap samples: 1000
+Combined ROI 95% CI: [-0.098321, 0.326421]
+Combined win-rate 95% CI: [0.412371, 0.608247]
+Probability ROI > 0: 0.850

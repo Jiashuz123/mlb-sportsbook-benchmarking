@@ -30,6 +30,7 @@ I built an end-to-end MLB sportsbook-benchmarking pipeline that predicts pre-gam
 - `outputs/` stores predictions, metrics, audits, summaries, and backtest results.
 - The sportsbook layer ingests Kaggle moneylines, converts them to no-vig probabilities, merges them with predictions, and evaluates whether the model improves on market probability.
 - Backtest diagnostics test whether probability edges translate into stable simulated returns.
+- The strongest positive result came from a simulated 1% low-vig line-shopping strategy. Monte Carlo simulations looked strong if the observed edge generalizes, but a conservative half-edge simulation collapses close to breakeven, so I treat it as exploratory.
 
 ### Automation / Agent Systems
 

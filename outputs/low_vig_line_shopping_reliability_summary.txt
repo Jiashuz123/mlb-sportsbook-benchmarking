@@ -1,0 +1,28 @@
+Line-shopping and reliability filter experiment
+================================================
+
+This is a simulated 1% overround market, not real exchange data.
+Line improvements are applied symmetrically to every candidate and rules are selected on validation only.
+
+Best/most-used line improvement among selected test-bet rules: 0.01
+
+Selected rules:
+ fold  validation_year  test_year selection  line_improvement  min_EV  min_edge  top_k_per_year market_prob_range side_filter reliability_filter  validation_ROI  validation_n_bets  test_ROI  test_n_bets
+    1             2017       2018  selected            0.0025     0.0      0.01             NaN               all        home              loose        0.514377                 17       NaN            0
+    2             2018       2019  selected            0.0100     0.0      0.00            25.0      0.40_to_0.60        home                off        0.453368                 25  0.202186           25
+    3             2019       2021  selected            0.0100     0.0      0.01             NaN      0.30_to_0.70        away                off        1.036939                 13  0.609968            3
+
+Results:
+ fold  year      split selection  n_bets      ROI  total_profit  win_rate  average_adjusted_EV  average_adjusted_edge  average_decimal_odds  max_drawdown      profit_by_side                  profit_by_favorite_underdog                                          profit_by_market_prob_bucket
+    1  2017 validation  selected      17 0.514377      8.744412  0.823529             0.023776               0.013173              1.815088       2.00000  {'home': 8.744412} {'favorite': 6.855605, 'underdog': 1.888807}                        {'0.20-0.35': 1.888807, '0.55-0.65': 6.855605}
+    1  2018       test  selected       0      NaN      0.000000       NaN                  NaN                    NaN                   NaN       0.00000                  {}                                           {}                                                                    {}
+    2  2018 validation  selected      25 0.453368     11.334196  0.640000             0.022874               0.010063              2.279864       2.52509 {'home': 11.334196} {'favorite': 2.976172, 'underdog': 8.358024}                        {'0.35-0.45': 7.936357, '0.45-0.55': 3.397838}
+    2  2019       test  selected      25 0.202186      5.054643  0.520000             0.020754               0.009060              2.299530       3.00000  {'home': 5.054643} {'favorite': -0.086868, 'underdog': 5.14151}                         {'0.35-0.45': 3.650803, '0.45-0.55': 1.40384}
+    3  2019 validation  selected      13 1.036939     13.480212  0.769231             0.027994               0.010629              2.650976       1.00000 {'away': 13.480212} {'favorite': 1.010672, 'underdog': 12.46954} {'0.20-0.35': 5.491639, '0.35-0.45': 6.756929, '0.45-0.55': 1.231644}
+    3  2021       test  selected       3 0.609968      1.829904  0.666667             0.025646               0.010518              2.435185       1.00000  {'away': 1.829904}                       {'underdog': 1.829904}                        {'0.35-0.45': 0.608931, '0.45-0.55': 1.220973}
+
+Combined metrics:
+ total_test_bets  total_profit  combined_ROI  positive_ROI_folds  bootstrap_roi_ci_low  bootstrap_roi_ci_high  bootstrap_prob_roi_gt_0  mean_random_ROI  median_random_ROI  probability_random_ROI_ge_strategy
+              28      6.884547      0.245877                   2             -0.205438               0.686602                    0.843         0.019566           0.015081                               0.136
+
+Interpretation: Stronger exploratory result than the prior 17-bet strategy, but still simulated.

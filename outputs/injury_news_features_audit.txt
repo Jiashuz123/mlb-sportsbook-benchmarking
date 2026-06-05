@@ -1,0 +1,6 @@
+Injury/news feature audit
+=========================
+
+Rows: 22765
+Source counts: {'placeholder': 22765}
+Injury/news files not found. Skipping injury/news features.

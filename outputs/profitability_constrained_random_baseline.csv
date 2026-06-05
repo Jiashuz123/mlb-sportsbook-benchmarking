@@ -1,0 +1,3 @@
+mode,strategy_ROI,mean_random_ROI,median_random_ROI,random_roi_p05,random_roi_p95,probability_random_ROI_ge_strategy
+strict,0.19530368329698486,-0.02175355534897761,-0.028622016247550605,-0.4316410798751643,0.39526448224174465,0.2
+ultra_strict,,,,,,

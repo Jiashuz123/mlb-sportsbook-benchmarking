@@ -1,0 +1,41 @@
+Low-vig market simulation summary
+=================================
+
+This is a counterfactual low-vig pricing simulation, not real Kalshi/exchange data.
+Rules are selected on validation years only and applied unchanged to test years.
+2020 is excluded from final claims.
+Clipped implied probabilities: 0
+Plot status: matplotlib unavailable; low-vig plots skipped.
+
+Result by overround:
+ target_overround  positive_folds  average_test_ROI  average_test_bets
+             1.00               2          0.228305         251.333333
+             1.01               1          0.415544           5.000000
+             1.02               0               NaN           0.000000
+             1.03               0               NaN           0.000000
+             1.04               0               NaN           0.000000
+             1.05               0               NaN           0.000000
+
+Selected rules:
+ fold  validation_year  test_year  target_overround rule_type  ev_threshold  edge_threshold  max_edge_cap market_range    side_filter  min_validation_bets                                                              selection_reason  validation_ROI  validation_n_bets  test_ROI  test_n_bets
+    1             2017       2018              1.00  selected          0.00            0.01           NaN 0.40_to_0.60      home_only                 50.0         Selected on validation ROI/EV with bet-count and drawdown preference.        0.144717                121       NaN            0
+    2             2018       2019              1.00  selected          0.01            0.00           NaN 0.35_to_0.65            all                 50.0         Selected on validation ROI/EV with bet-count and drawdown preference.        0.099431                 53  0.429700           15
+    3             2019       2021              1.00  selected          0.00            0.00           NaN 0.40_to_0.60 favorites_only                 50.0         Selected on validation ROI/EV with bet-count and drawdown preference.        0.034629                671  0.026911          739
+    1             2017       2018              1.01  selected          0.01            0.00           NaN 0.35_to_0.65 favorites_only                 50.0         Selected on validation ROI/EV with bet-count and drawdown preference.        0.077910                146       NaN            0
+    2             2018       2019              1.01  selected          0.00            0.00           NaN 0.35_to_0.65            all                 50.0         Selected on validation ROI/EV with bet-count and drawdown preference.        0.068387                 54  0.415544           15
+    3             2019       2021              1.01    no_bet           NaN             NaN           NaN         none           none                  NaN No validation rule had positive ROI, positive EV, and the required bet count.             NaN                  0       NaN            0
+    1             2017       2018              1.02  selected          0.00            0.00           NaN 0.35_to_0.65 favorites_only                 50.0         Selected on validation ROI/EV with bet-count and drawdown preference.        0.077061                158       NaN            0
+    2             2018       2019              1.02    no_bet           NaN             NaN           NaN         none           none                  NaN No validation rule had positive ROI, positive EV, and the required bet count.             NaN                  0       NaN            0
+    3             2019       2021              1.02    no_bet           NaN             NaN           NaN         none           none                  NaN No validation rule had positive ROI, positive EV, and the required bet count.             NaN                  0       NaN            0
+    1             2017       2018              1.03  selected          0.00            0.00           NaN 0.35_to_0.65            all                 50.0         Selected on validation ROI/EV with bet-count and drawdown preference.        0.016645                 57       NaN            0
+    2             2018       2019              1.03    no_bet           NaN             NaN           NaN         none           none                  NaN No validation rule had positive ROI, positive EV, and the required bet count.             NaN                  0       NaN            0
+    3             2019       2021              1.03    no_bet           NaN             NaN           NaN         none           none                  NaN No validation rule had positive ROI, positive EV, and the required bet count.             NaN                  0       NaN            0
+    1             2017       2018              1.04    no_bet           NaN             NaN           NaN         none           none                  NaN No validation rule had positive ROI, positive EV, and the required bet count.             NaN                  0       NaN            0
+    2             2018       2019              1.04    no_bet           NaN             NaN           NaN         none           none                  NaN No validation rule had positive ROI, positive EV, and the required bet count.             NaN                  0       NaN            0
+    3             2019       2021              1.04    no_bet           NaN             NaN           NaN         none           none                  NaN No validation rule had positive ROI, positive EV, and the required bet count.             NaN                  0       NaN            0
+    1             2017       2018              1.05    no_bet           NaN             NaN           NaN         none           none                  NaN No validation rule had positive ROI, positive EV, and the required bet count.             NaN                  0       NaN            0
+    2             2018       2019              1.05    no_bet           NaN             NaN           NaN         none           none                  NaN No validation rule had positive ROI, positive EV, and the required bet count.             NaN                  0       NaN            0
+    3             2019       2021              1.05    no_bet           NaN             NaN           NaN         none           none                  NaN No validation rule had positive ROI, positive EV, and the required bet count.             NaN                  0       NaN            0
+
+2% overround positive test ROI folds: 0 / 3
+Interpretation: Even under lower simulated vig, no stable selective edge was found.

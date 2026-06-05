@@ -1,0 +1,33 @@
+Ranked top-K 1% low-vig strategy summary
+========================================
+
+This is a simulated 1% total overround market, not real exchange/Kalshi data.
+Strategies are selected on validation years only and applied unchanged to test years.
+Calibration-adjusted score used conservative score; no compatible calibration bucket table was applied.
+Plot status: matplotlib unavailable; ranked strategy plots skipped.
+
+Selected ranked strategies:
+ fold  validation_year  test_year selection_status                                              strategy_name    score_column    policy_type  k side_filter market_range  validation_ROI  validation_n_bets  test_ROI  test_n_bets
+    1             2017       2018         selected     rank_score_ev|top_per_month|k=5|away_only|0.35_to_0.65   rank_score_ev  top_per_month  5   away_only 0.35_to_0.65        0.219503                 35  0.234115           37
+    2             2018       2019         selected           rank_score_ev|top_per_month|k=5|all|0.40_to_0.60   rank_score_ev  top_per_month  5         all 0.40_to_0.60        0.342622                 36  0.153646           35
+    3             2019       2021         selected rank_score_edge|top_per_season|k=25|away_only|0.30_to_0.70 rank_score_edge top_per_season 25   away_only 0.30_to_0.70        0.858723                 25 -0.115172           25
+
+Validation/test results:
+ fold  year      split selection_status                                              strategy_name  n_bets       ROI  total_profit  win_rate  average_EV  average_edge  max_drawdown
+    1  2017 validation         selected     rank_score_ev|top_per_month|k=5|away_only|0.35_to_0.65      35  0.219503      7.682615  0.571429    0.008062      0.003235      3.244178
+    1  2018       test         selected     rank_score_ev|top_per_month|k=5|away_only|0.35_to_0.65      37  0.234115      8.662240  0.567568   -0.000086     -0.000086      3.336567
+    2  2018 validation         selected           rank_score_ev|top_per_month|k=5|all|0.40_to_0.60      36  0.342622     12.334379  0.638889    0.000888      0.000408      2.282542
+    2  2019       test         selected           rank_score_ev|top_per_month|k=5|all|0.40_to_0.60      35  0.153646      5.377620  0.542857   -0.000695     -0.000335      6.827283
+    3  2019 validation         selected rank_score_edge|top_per_season|k=25|away_only|0.30_to_0.70      25  0.858723     21.468063  0.720000    0.000352      0.000175      1.000000
+    3  2021       test         selected rank_score_edge|top_per_season|k=25|away_only|0.30_to_0.70      25 -0.115172     -2.879310  0.400000   -0.002239     -0.000938      7.010220
+
+Threshold comparison:
+     strategy_family  positive_test_folds  average_test_ROI  average_test_bets  total_test_bets
+threshold_diagnostic                    2          0.243431           4.666667               14
+    threshold_strict                    0               NaN           0.000000                0
+        ranked_top_k                    2          0.090863          32.333333               97
+
+Positive ranked test ROI folds: 2 / 3
+Average ranked test ROI on nonzero-bet folds: 0.090863
+Average ranked test bets per fold: 32.33
+Interpretation: Exploratory low-vig signal, but not robust enough for a final profitability claim.

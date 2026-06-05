@@ -1,0 +1,4 @@
+fold,validation_year,test_year,selection,line_improvement,min_EV,min_edge,top_k_per_year,market_prob_range,side_filter,reliability_filter,validation_ROI,validation_n_bets,test_ROI,test_n_bets
+1,2017,2018,selected,0.0025,0.0,0.01,,all,home,loose,0.5143771567343938,17,,0
+2,2018,2019,selected,0.01,0.0,0.0,25.0,0.40_to_0.60,home,off,0.4533678278688164,25,0.20218570629552984,25
+3,2019,2021,selected,0.01,0.0,0.01,,0.30_to_0.70,away,off,1.036939403552333,13,0.6099680613034031,3

@@ -1,0 +1,12 @@
+Fold 3 failure diagnostics
+==========================
+
+Earlier positive folds:
+group_type              group_value  n_bets  total_profit      ROI  win_rate  average_decimal_odds  average_EV  average_edge  average_model_prob  average_breakeven_prob  max_drawdown
+    period 2018_2019_positive_folds      72      14.03986 0.194998  0.555556              2.189352   -0.000382     -0.000207            0.465365                0.465572      7.049549
+
+2021 negative fold:
+group_type        group_value  n_bets  total_profit       ROI  win_rate  average_decimal_odds  average_EV  average_edge  average_model_prob  average_breakeven_prob  max_drawdown
+    period 2021_negative_fold      25      -2.87931 -0.115172       0.4              2.389158   -0.002239     -0.000938            0.429679                0.430617       7.01022
+
+The 2021 fold failed mainly because the selected rule chose away-only bets with a 40.0% win rate, negative average EV, and negative average edge on the test set. The positive 2018/2019 folds had a higher combined win rate and positive total profit despite similarly small model-market edges.

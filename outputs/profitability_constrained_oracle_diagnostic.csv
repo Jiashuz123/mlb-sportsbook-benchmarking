@@ -1,0 +1,4 @@
+fold,test_year,oracle_selection,min_EV,min_edge,max_edge,market_prob_range,side_filter,rank_policy,top_k,test_n_bets,test_ROI,test_total_profit,note
+1,2018,best_test_rule_after_seeing_results,0.0,0.0,,0.35_to_0.65,underdog,top_k_per_month,5.0,26.0,0.1992398141778827,5.18023516862495,Invalid hindsight-only diagnostic; not tradable.
+2,2019,best_test_rule_after_seeing_results,0.0,0.0,,all,all,top_k_per_year,25.0,25.0,0.34112069706144316,8.52801742653608,Invalid hindsight-only diagnostic; not tradable.
+3,2021,no_rule,,,,,,,,,,,Invalid hindsight-only diagnostic.

@@ -1,0 +1,22 @@
+Model v2 feature audit
+======================
+
+Rows: 22765
+Base rows: 22765
+Row count matches base features: True
+Duplicate game_pk count: 0
+Missing values after filling: 0
+Same-game score columns present: None
+Target leakage columns present outside evaluation-only fields: None
+Evaluation-only columns excluded from modeling: ['close_market_home_prob_evaluation_only']
+
+Feature group statuses:
+- odds: placeholder {'placeholder': 22765}
+- lineup: placeholder {'placeholder': 22765}
+- platoon: placeholder {'placeholder': 22765}
+- statcast: placeholder {'placeholder': 22765}
+- weather_park: placeholder {'placeholder': 22765}
+- injury_news: placeholder {'placeholder': 22765}
+
+Warnings:
+None

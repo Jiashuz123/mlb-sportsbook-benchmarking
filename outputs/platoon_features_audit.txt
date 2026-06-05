@@ -1,0 +1,6 @@
+Platoon feature audit
+=====================
+
+Rows: 22765
+Source counts: {'placeholder': 22765}
+WARNING: Missing ['data/raw/platoon/player_platoon_splits.csv', 'data/raw/lineups/lineups.csv']. Using placeholder platoon features.

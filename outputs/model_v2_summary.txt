@@ -1,0 +1,14 @@
+Model v2 summary
+================
+
+Training skipped.
+Reason: all new advanced feature groups are placeholder or missing.
+No model-improvement claim can be made from placeholder scaffolding.
+
+Advanced source statuses:
+- odds_feature_source: ['placeholder']
+- lineup_feature_source: ['placeholder']
+- platoon_feature_source: ['placeholder']
+- statcast_feature_source: ['placeholder']
+- weather_park_feature_source: ['placeholder']
+- injury_news_feature_source: ['placeholder']

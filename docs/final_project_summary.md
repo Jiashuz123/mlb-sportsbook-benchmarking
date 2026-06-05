@@ -90,6 +90,34 @@ Enhanced Retrosheet feature results:
 
 A final experiment tested whether the model could identify only a subset of high-confidence sportsbook mispricings. The backtest generated home and away betting candidates using actual Kaggle moneylines, breakeven probability, model edge, and expected value. Rules were selected on validation years only and then applied unchanged to test years. In all three folds, no rule satisfied the validation requirements for positive ROI, positive average EV, and minimum bet count, so the selected action was `no_bet`. This means no stable selective betting edge was found.
 
+## Low-Vig Counterfactual
+
+A low-vig simulation tested whether lower market friction would change the selective betting result. The refined version focuses on a simulated best-book or low-fee market with total overround `1.01`. Strict validation selection found no qualifying test bets and `0 / 3` positive-ROI test folds. A diagnostic mode with smaller validation samples had `2 / 3` positive test folds, but only `7` bets in each positive fold and `0` bets in the remaining fold. This is a possible signal, not robust enough for a final profitability claim, and it remains a counterfactual simulation rather than real exchange data.
+
+## Ranked Top-K Low-Vig Experiment
+
+The ranked top-K extension tests whether the model can produce a more meaningful number of bets by ranking simulated 1% low-vig candidates instead of relying only on hard EV thresholds. Candidate strategies choose top bets by EV, edge, conservative disagreement-adjusted score, or a calibration-adjusted fallback score. K values and filters are selected on validation years only and applied unchanged to test years. Results should be interpreted as exploratory unless they are stable across folds with meaningful bet counts, and they are still counterfactual because the prices are simulated rather than real exchange prices.
+
+The ranked strategy produced 97 total test bets across three folds. Test ROI was positive in 2018 (`0.2341`) and 2019 (`0.1536`), but negative in 2021 (`-0.1152`). That is a more useful sample than the threshold diagnostic, but it is still only `2 / 3` positive folds and does not support a robust profitability claim.
+
+Because that result is small-sample and one fold failed, a robustness check compares the selected ranked bets against random bets from the same test years and bootstraps the combined ROI. The combined ranked ROI was `0.1151`, but the bootstrap 95% ROI confidence interval was `[-0.0983, 0.3264]`, which includes zero. The ranked strategy was in the `87.6`th percentile versus random samples, and random betting matched or exceeded the ranked ROI in `12.4%` of simulations. This weakens the low-vig signal: it is interesting, but not statistically robust.
+
+## Profitability-Constrained Strategy
+
+A final low-vig experiment added stricter validation gates before any bet could be placed. The strict mode required positive validation ROI, positive average EV, positive average edge, controlled drawdown, and bootstrap evidence that ROI was likely positive. It produced 17 total test bets, combined ROI `0.1953`, and `2 / 3` positive test folds, but one fold had zero test bets and the bootstrap 95% ROI confidence interval was `[-0.3358, 0.7241]`. The ultra-strict mode mostly selected `no_bet` and placed no real test bets. The oracle hindsight diagnostic looked better in some years, but it is invalid because it chooses rules after seeing test results.
+
+This result reinforces the final conclusion: disciplined validation-only rules can find small pockets of possible signal in the simulated 1% overround setting, but the evidence is not robust enough to claim profitability.
+
+## Line-Shopping And Reliability Filters
+
+A quick improvement experiment tested two realistic betting-market ideas: best-available-line sensitivity and validation-only reliability buckets. The line-shopping adjustment symmetrically lowered breakeven probability for every candidate by fixed amounts, so no test outcomes were used to decide who received better prices. Reliability buckets were built only from validation-year data.
+
+The selected rules mostly favored a `0.0100` line improvement. The test result improved to 28 total bets, combined ROI `0.2459`, and `2 / 3` positive test folds. However, Fold 1 had zero matching test bets, the bootstrap 95% ROI confidence interval was `[-0.2054, 0.6866]`, and random betting matched or exceeded the strategy ROI in `13.6%` of simulations. This is a stronger exploratory result than the previous 17-bet constrained strategy, but it still depends on simulated better prices and is not robust enough for a profitability claim.
+
+## Monte Carlo Low-Vig Strategy Simulation
+
+A Monte Carlo simulation estimated what might happen if the selected line-shopping/reliability strategy were run for larger bet counts. The empirical bootstrap, which samples from the 28 observed test bets, estimated probability of profit at `0.983` after 100 bets and `0.999` after 200 bets. However, this assumes the observed edge generalizes. In the conservative half-edge parametric scenario, probability of profit fell to `0.531` after 100 bets and `0.550` after 200 bets. The simulation strengthens the result only as a conditional exploratory finding; it does not prove the edge is real.
+
 Conclusion: the current model does not support a robust sportsbook-beating claim. The value of the project is the reproducible benchmark pipeline, the real market comparison, and the honest failure analysis showing how difficult it is to improve on sportsbook probabilities.
 
 ## Communication & Presentation

@@ -1,0 +1,6 @@
+Weather/park feature audit
+==========================
+
+Rows: 22765
+Source counts: {'placeholder': 22765}
+Weather files not found. Skipping weather/park features.

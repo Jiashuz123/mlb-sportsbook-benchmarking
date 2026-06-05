@@ -174,6 +174,69 @@ python src/selective_edge_backtest.py
 
 See [docs/selective_betting_strategy.md](docs/selective_betting_strategy.md) and [docs/advanced_data_roadmap.md](docs/advanced_data_roadmap.md).
 
+### Advanced Data Integration Roadmap
+
+The next model-improvement path is higher-signal pre-game data. The current repository has real Kaggle sportsbook odds and real Retrosheet pitcher/bullpen logs integrated. The following sources are scaffolded and will safely skip or create placeholder features until raw files are added:
+
+- Multiple sportsbook prices and best available line.
+- Verified opening and closing moneylines.
+- Line movement.
+- Confirmed/projected lineups.
+- Platoon splits versus left- and right-handed pitchers.
+- Statcast quality metrics such as xwOBA, hard-hit rate, barrel rate, and velocity trends.
+- Weather and park factors.
+- Injuries and news.
+
+Raw files should be placed under the expected `data/raw/` subfolders described in [docs/advanced_feature_integration_plan.md](docs/advanced_feature_integration_plan.md). The v2 feature pipeline writes group-level source flags so model training can distinguish real feature groups from placeholders.
+
+Commands:
+
+```bash
+python src/build_odds_features.py
+python src/build_lineup_features.py
+python src/build_platoon_features.py
+python src/build_statcast_features.py
+python src/build_weather_park_features.py
+python src/build_injury_news_features.py
+python src/build_master_feature_table_v2.py
+python src/train_model_v2_selective.py
+```
+
+No model-improvement claim should be made unless real advanced data exists and walk-forward sportsbook benchmark results support it.
+
+### Low-Vig Market Simulation
+
+Standard sportsbook vig makes profitable betting difficult. This counterfactual experiment asks whether lower market friction would change the selective betting result. It starts from Kaggle no-vig market probabilities and re-prices each game into simulated markets with total overrounds from `1.00` to `1.05`, including a `1.02` market meant to approximate a lower-fee prediction-market setting.
+
+The simulation creates home and away candidate bets, computes breakeven probability from the simulated decimal odds, estimates EV from the model probability, and selects rules using validation years only. This is not real Kalshi or exchange data because it does not include actual exchange prices, fees, liquidity, fills, or closing-line behavior.
+
+Refined 1% result: strict validation selection found no qualifying test bets and `0 / 3` positive-ROI test folds. A diagnostic mode with smaller validation samples had `2 / 3` positive test folds, but only `7` bets in each positive fold and `0` bets in the remaining fold. This is a possible signal, not robust enough for a final profitability claim.
+
+Ranked top-K extension: the project also tests whether ranking candidate bets creates a more meaningful sample than hard EV thresholds. The ranked strategy scores each candidate by EV, edge, conservative disagreement-adjusted score, and a calibration-adjusted fallback score. K values and filters are selected on validation years only, then applied unchanged to test years. These results remain counterfactual because the 1% low-vig prices are simulated from no-vig Kaggle market probabilities.
+
+Ranked top-K result: the ranked strategy produced 97 total test bets across three folds. Two folds were positive (`0.2341` ROI in 2018 and `0.1536` ROI in 2019), while the 2021 fold was negative (`-0.1152` ROI). This is a more meaningful sample than the threshold strategy, but it remains exploratory and does not change the final conclusion.
+
+Robustness result: across all ranked test bets, combined ROI was `0.1151` over 97 bets. However, the bootstrap 95% ROI confidence interval was `[-0.0983, 0.3264]`, which includes zero. The ranked strategy landed in the `87.6`th percentile versus random same-year betting samples, with a `12.4%` probability that random betting matched or exceeded the ranked ROI. This weakens the signal: the ranked strategy is interesting, but not statistically robust.
+
+Profitability-constrained strategy: a stricter no-bet-first version only places bets when validation-year evidence passes profitability constraints. Strict mode produced 17 total test bets, combined ROI `0.1953`, and `2 / 3` positive test folds, but one fold had zero test bets and the bootstrap 95% ROI interval was `[-0.3358, 0.7241]`. Ultra-strict mode selected no real test bets. This remains exploratory and does not support a real profitability claim.
+
+Line-shopping and reliability filter experiment: a sensitivity test applied symmetric best-available-line improvements and validation-only reliability buckets. The selected rules mostly favored a `0.0100` line improvement, produced 28 total test bets, combined ROI `0.2459`, and `2 / 3` positive test folds. The bootstrap 95% ROI interval was `[-0.2054, 0.6866]`, and random betting matched or exceeded the strategy ROI in `13.6%` of simulations. This looks better than the prior 17-bet strategy, but it is still only exploratory and depends on simulated better prices.
+
+Monte Carlo simulation: using the 28 selected line-shopping/reliability bets as the empirical sample, the bootstrap simulation estimated probability of profit at `0.983` after 100 bets and `0.999` after 200 bets. Under a conservative half-edge scenario, those probabilities fell to `0.531` and `0.550`. This means the result only looks compelling if the observed edge generalizes; the conservative scenario shows how fragile it could be.
+
+Command:
+
+```bash
+python src/low_vig_market_backtest.py
+python src/low_vig_ranked_strategy.py
+python src/low_vig_ranked_robustness.py
+python src/profitability_constrained_strategy.py
+python src/low_vig_line_shopping_reliability.py
+python src/low_vig_monte_carlo_simulation.py
+```
+
+See [docs/low_vig_market_simulation.md](docs/low_vig_market_simulation.md).
+
 ## Final Conclusion
 
 The final project claim is: this repository provides a reproducible MLB sportsbook-benchmarking pipeline that predicts and calibrates pre-game win probabilities, compares them against real sportsbook moneyline probabilities, and honestly tests whether the model adds value beyond the market. The current evidence does not support a robust sportsbook-beating claim.
@@ -289,6 +352,7 @@ See [docs/reproducibility_checklist.md](docs/reproducibility_checklist.md).
 ## Course Submission Docs
 
 - [Final Project Summary](docs/final_project_summary.md)
+- [Final Results Table](docs/final_results_table.md)
 - [Final Video Outline](docs/video_outline_final.md)
 - [Final Video Script](docs/video_script_final.md)
 - [Demo Plan](docs/demo_plan.md)
@@ -298,6 +362,8 @@ See [docs/reproducibility_checklist.md](docs/reproducibility_checklist.md).
 - [Sportsbook-Beating Plan](docs/sportsbook_beating_plan.md)
 - [Selective Betting Strategy](docs/selective_betting_strategy.md)
 - [Advanced Data Roadmap](docs/advanced_data_roadmap.md)
+- [Advanced Feature Integration Plan](docs/advanced_feature_integration_plan.md)
+- [Low-Vig Market Simulation](docs/low_vig_market_simulation.md)
 - [AI Usage Disclosure](docs/ai_usage_disclosure.md)
 
 ## AI Usage Disclosure

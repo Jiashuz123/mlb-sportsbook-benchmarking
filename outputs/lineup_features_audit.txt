@@ -1,0 +1,6 @@
+Lineup feature audit
+====================
+
+Rows: 22765
+Source counts: {'placeholder': 22765}
+WARNING: data/raw/lineups/lineups.csv not found. Using placeholder lineup features.
